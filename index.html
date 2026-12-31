@@ -2183,18 +2183,51 @@ body{padding:0;overflow:hidden;background:#e7e4da!important}
  #tour #joystick{bottom:70px}
 }
 @media(max-width:560px){#tour #rail button{padding-inline:6px}}
-</style><div id="top" class="glass bar"><span id="brand">TRANSIT / 148</span><button id="tourViews" aria-expanded="false" aria-label="Views"><small>Views</small><span id="where">Entry</span> ▾</button><button id="tourXray">X-ray</button><button id="home" aria-label="Reset view">Reset</button><button id="helpTour" aria-label="Help">?</button></div>
+#tour #fitPanel{position:absolute;top:74px;left:12px;width:min(370px,calc(100vw - 24px));max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;z-index:18;padding:0 16px 12px;color:white;font:14px/1.45 system-ui}
+#tour #fitPanel header{position:sticky;top:0;background:#102d30;display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+#tour #fitPanel p{margin:6px 0 12px;color:#e3efec}
+#tour #fitPanel details{padding:0 0 6px;margin:0;border:0;border-top:1px solid #ffffff38;background:none}
+#tour #fitPanel summary{cursor:pointer;padding:12px 0 6px;color:#ffdda2;font-weight:650}
+#tour #fitPanel a{color:#fae0af}
+#tour #fitPanel b{color:white}
+@media(max-width:485px){#tour #top{gap:2px}#tour #top button{font-size:12px;padding-inline:6px}#tour #tourViews{min-width:0;overflow:hidden}#tour #where{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#tour #top button:not(#tourViews){flex-shrink:0}}
+#tour.study #focusPart{display:none}
+#tour #rail:not(:has(button:not([hidden]))){display:none}
+#tour #focusPart{background:#f8e7c2;color:#153431}
+</style><div id="top" class="glass bar"><span id="brand">TRANSIT / 148</span><button id="tourViews" aria-expanded="false" aria-label="Views"><small>Views</small><span id="where">Entry</span> ▾</button><button id="tourXray">X-ray</button><button id="fits" aria-controls="fitPanel" aria-expanded="false">Fit checks</button><button id="home" aria-label="Reset view">Reset</button><button id="helpTour" aria-label="Help">?</button></div>
 <div id="presets"></div>
-<div class="glass" id="drawer" hidden><h4>WALK THROUGH</h4><div class="grid" id="spots"></div><h4>INSPECT IN 3D</h4><div class="grid" id="cuts"></div><h4>VAN CONTROLS</h4><div class="grid" id="extras"></div></div>
+<div class="glass" id="drawer" hidden><h4>WALK THROUGH</h4><div class="grid" id="spots"></div></div>
 <div id="zoomBar" class="glass"><button id="plus" aria-label="Zoom in">+</button><button id="resetZoom" aria-label="Reset zoom">1×</button><button id="minus" aria-label="Zoom out">−</button></div>
-<div id="rail" class="bar glass"><button id="back" hidden>← Walk</button><span id="hint" hidden>Drag to orbit</span><button id="detail" hidden></button></div>
+<div id="rail" class="bar glass"><button id="focusPart" hidden></button><button id="back" hidden>← Walk</button><span id="hint" hidden>Drag to orbit</span><button id="detail" hidden></button></div>
+<aside class="glass" id="fitPanel" hidden aria-label="Fit checks">
+<header><strong>Before you build</strong><button id="fitDone">Close</button></header>
+<p>Measure from the finished floor. Use the gaps below to spot tight fits. They’re estimates, not safe minimums.</p>
+<details id="tankCheck"><summary>Water bay · verify before buying</summary>
+<p><b>5″ wall offset</b> leaves about ⅜″ at the strap feet if the Code 7 mounts project 4″. Check the widest bolt, rail and bracket with a full-size template.</p>
+<p><b>Only ¼″ over the arch</b> in the model. Check the actual pocket at both ends and the crown. Allow for up to 1.5% tank size variation.</p>
+<p><b>1″ above the cover</b> between a 21″ bay and a 22″ bed. Cycle the loaded bed and check fittings, hose bends and panel removal. Test the 27.3″ aisle with boards.</p>
+<p>Confirm independent anchors for 222 lb filled. Verify underbody clearance for the 20 gal grey tank, straps, drain and valve before drilling. <a href="https://gocodeoverland.com/products/24-gallon-ford-transit-wheel-well-water-tank-center" target="_blank" rel="noopener">Tank specs ↗</a></p>
+<button data-check="Frame">Inspect tank</button></details>
+<details id="bedCheck"><summary>Floor, bed &amp; overheads</summary>
+<p><b>Code 7 published limits</b> are 1½″ total flooring before notching and ¼″ wall panels. Confirm the medium-roof kit drawing, foam buildup and exposed factory points before closing panels. <a href="https://code7gear.com/products/transit-bed-system" target="_blank" rel="noopener">Installation notes ↗</a></p>
+<p><b>2″ above the folded bed</b> from the 56″ allowance to the 58″ cabinet underside. Test with bedding through the entire swing. Check the galley step, doors and latches. Leave access to the black wiring harness and both fan trims.</p>
+<button data-check="6">See bed</button></details>
+<details id="kitchenCheck"><summary>Galley, power &amp; entry</summary>
+<p><b>12½ × 19″ tray</b> is the tray alone. Mock up slides, rim and upright 10½″ plates. Close the drawer under the counter and pull the jug out past the drain.</p>
+<p><b>Check actual hardware.</b> Test the 2″ × 1″ removable wire cover at the galley edge with the bed folded and moving. Keep the route independent of the factory harness. Verify cable fill and bend radius before sizing. Leave room for DELTA handles, plug bends and manufacturer ventilation clearances. Keep the splash barrier clear of vents. Test cooler lid, swivel and full slider opening before fixing cabinets.</p>
+<button data-check="Kitchen">See galley</button> <button data-check="16">Wire cover</button></details>
+<details id="serviceCheck"><summary>Plumbing &amp; service access</summary>
+<p>Keep the 5 gal drinking jug separate. The 24 gal wash tank feeds one rear demand pump. Use the sink or rear rinse one at a time.</p>
+<p>Reach the shutoff and remove the strainer bowl with the rear doors open. Test the low drain, gravity fill, open vent and exterior overflow. Verify fuse, pressure ratings, leak alarm and splash barrier before closing panels. The model shows proposed locations.</p>
+<button data-check="Pump">See pump</button></details>
+</aside>
 <div class="glass" id="heightbox"><button id="shortView" hidden></button><button id="tallView" hidden></button><button id="duck">Crouch</button><span id="levelName">Eye</span> <input id="eye" aria-label="Height in inches" type=range min=11 max=66 aria-orientation=vertical step=0.5 value=59> <span id="elev"></span></div>
 <div class="glass" id="tip">Drag to look · Tap to interact</div>
 <div class="glass" id="map"><div><span>CAB</span><span>REAR</span></div><canvas id="mini" width=340 height=138></canvas><div><span id="placename">Slider</span><span>PLAN</span></div></div>
 <div id="joystick" aria-label="Drag to walk"><i>↑</i><i style="transform:rotate(90deg)">↑</i><i style="transform:rotate(180deg)">↑</i><i style="transform:rotate(270deg)">↑</i><div id="nub">MOVE</div></div>
 <div id="legend" class="glass" hidden></div>
 <div id="opts" class="bar glass"><button id="capBtn" hidden>Open fill cap</button><button id="trayTest" hidden>Try towel tray</button><button id="basketTest" hidden>Lift out caddy</button><button id="slideEntry">Close slider</button><button id="rearEntry">Open rear</button><button id="dryDoor">Dry gear</button><button id="tapTour" style="display:none">Open tap</button><button id="jugTour">Remove guard</button><button id="dishLoad">Stack plates</button><button id="dimTour">Sizes</button><button id="scaleTour">5′8″ person</button><button id="bedTour">Lower bed</button><button id="openTour">Open fronts</button><button id="sinkTour">Lift lid</button><button id="fusesTour">Fuses</button><button id="cabFabric">Close cab curtain</button><button id="fullTour">Expand</button></div>
-<div class="glass" id="info" hidden><h3>Explore the Transit</h3><p>Drag to look. Walk with the pad, arrow keys or WASD. Scroll or pinch to zoom. Shift + scroll or drag the right slider to change height.</p><p>Tap doors, cabinets, the bed or the faucet. Use Views to jump to a spot. In X-ray, drag to orbit and double-click to recenter.</p><p>Water bay · TR-C-24 selected. Verify Code 7 feet and plate before ordering. Trial 5″ wall offset, 27.3″ aisle. Use one outlet at a time. Height shows camera height above the floor or ground, in inches. This is a clearance study. Verify fit in the van before building.</p><button id="closeInfo">Close</button></div>`
+<div class="glass" id="info" hidden><h3>Explore the Transit</h3><p>Drag to look. Walk with the pad, arrow keys or WASD. Scroll or pinch to zoom. Shift + scroll or drag the right slider to change height.</p><p>Tap doors, cabinets or the bed to open and close them. Tap the pale strip above the DELTA to uncover the wires. Select a detail when it appears. Use Views to jump to a spot. In X-ray, drag to orbit and double-click to recenter.</p><p>Water bay · TR-C-24 selected. Verify Code 7 feet and plate before ordering. Trial 5″ wall offset, 27.3″ aisle. Use one outlet at a time. Height shows camera height above the floor or ground, in inches. This is a clearance study. Verify fit in the van before building.</p><button id="closeInfo">Close</button></div>`
 document.body.style.overflow='hidden'
 startOak();side=0;phase=3;$('oakReserve').checked=false;$('oakLid').checked=false;$('oakTilt').value=0;refreshWall()
 host.prepend(cv);cv.id='world';cv.tabIndex=0
@@ -2477,7 +2510,7 @@ function loadDishes(){
 }
 $('dishLoad').onclick=()=>{dryingPlates=!dryingPlates;loadDishes()}
 let targets=oakDoors.map(()=>0),lidGoal=0,keys=new Set(),jX=0,jY=0
-const scenes=[['Entry',51,5,63,91,36,40],['Aisle',48,24,63,133,35,37],['Sink',76,12,63,69,31,51],['Swivel',24,13,49,65,43,52],['Cooler',46.8,46,49.5,70,56,55],['Rear',154,33,63,60,32,40],['Bed',141,18,40,104,47,57],['Lowers',69,6,34,70,15,45],['Slider',64,-54,59,65,30,40],['Rear doors',235,34,59,129,27,34],['Drying',224,42,59,187,32,2],['Under sink',67,5,30,66,17,45],['Dishes',72,5,59,77,20,35],['Side fill',169,25,21,150,17,49],['Grey',87,111,11,82,-8,57],['Pump',66.7,33,22,65.8,14,59],['Power',90,20,19,97,10,54],['Rocker',79,31,32,78,31,42]]
+const scenes=[['Entry',51,5,63,91,36,40],['Aisle',48,24,63,133,35,37],['Sink',76,12,63,69,31,51],['Swivel',24,13,49,65,43,52],['Cooler',46.8,46,49.5,70,56,55],['Rear',154,33,63,60,32,40],['Bed',141,18,40,104,47,57],['Lowers',69,6,34,70,15,45],['Slider',64,-54,59,65,30,40],['Rear doors',235,34,59,129,27,34],['Drying',224,42,59,187,32,2],['Under sink',67,5,30,66,17,45],['Dishes',72,5,59,77,20,35],['Side fill',169,25,21,150,17,49],['Grey',87,111,11,82,-8,57],['Pump',66.7,33,22,65.8,14,59],['Power',87,19,19,87,30,59],['Rocker',79,31,32,78,31,42]]
 function fitCanvas(){
  let w=host.clientWidth,h=host.clientHeight;const density=Math.min(devicePixelRatio,matchMedia('(pointer: coarse)').matches?1.15:1.45,1800/Math.max(w,h))
  if(renderer.getPixelRatio()!==density)renderer.setPixelRatio(density)
@@ -2501,8 +2534,9 @@ function prep(){
 }
 function groundAt(x,z){return -21*clamp(Math.max(-z/13,(x-171)/13,(z-68)/13,-x/13),0,1)}
 function jump(k){
+ if(k!==16)chaseLid.visible=true;focusPart(null)
  if(inspect)exitStudy()
- if(k===18){if(down)bedSet(false);setBay(true)}
+ if(k===18){if(down)bedSet(false);setBay(true)}else setBay(false)
  mag=1;zoomBy(1); hidePanels();clearAim()
  if(k===2||k===11||k===12){pull=panPull=greyAngle=0;ducked=false;water(false)}
  if(k===11)greyAngle=pi/2
@@ -2529,7 +2563,7 @@ function jump(k){
  if(k===6&&!down)bedSet(true)
  if(down&&(k===5||k===1))bedSet(false)
  $('legend').hidden=true;sceneID=k;$('opts').scrollLeft=0;sitting=[3,4,6].includes(k)
- let [name,x,z,y,X,Y,Z]=scenes[k];if([7,11,13,15,18].includes(k))ducked=true;if(k===2||k===4||k===7){scaleRef.visible=false;$('scaleTour').setAttribute('aria-pressed',false)}if(sitting)ducked=false;y=k===18?20:k===17?32:k===13?21:k===16?19:k===14?11:k===15?22:sitting?y-(tallView?0:2):ducked?duckH:eyeH
+ let [name,x,z,y,X,Y,Z]=scenes[k];if([7,11,13,15,18].includes(k))ducked=true;if(k===2||k===4||k===7){scaleRef.visible=false;$('scaleTour').setAttribute('aria-pressed',false)}if(sitting)ducked=false;y=k===18?20:k===17?32:k===13?21:k===16?30:k===14?11:k===15?22:sitting?y-(tallView?0:2):ducked?duckH:eyeH
  Object.assign(walkCam,{x,z,y,yaw:Math.atan2(Z-z,X-x),pitch:Math.atan2(Y-y-groundAt(x,z),Math.hypot(X-x,Z-z))})
  $('placename').textContent=name;heightUI()
  Array.from($('presets').children).forEach((el,i)=>el.classList.toggle('active',el.textContent===name))
@@ -2664,6 +2698,14 @@ function pickTour(e){
  acts.set(drying,['Remove hooks and mesh',()=>$('dryDoor').click()])
  acts.set(sink.userData.drain,['Inspect grey tank',()=>jump(14),14])
  acts.set(units[1],['Inspect DELTA',()=>jump(16),16])
+ for(const obj of [chaseBase,chaseLid])acts.set(obj,[chaseLid.visible?'Remove wire cover':'Replace wire cover',wireCover,null,()=>chaseLid.visible?null:'Power'])
+ for(const obj of [cabFabric,gathered])acts.set(obj,[cabFabric.visible?'Open curtain':'Close curtain',()=>$('cabFabric').click()])
+ acts.set(plumb.jug,['Inspect drinking jug',()=>study('Drinking')])
+ acts.set(plumb.packed,['Rear rinse',()=>study('Rinse')])
+ acts.set(plumb.bar,['Rear fill',()=>study('Fill')])
+ acts.set(plumb.shade,['Rear ports',()=>study('Closed')])
+ acts.set(plumb.pump,['Pump detail',()=>study('Pump')])
+ acts.set(plumb.bodyPanel,['Inspect galley',()=>study('Kitchen')])
  acts.set(towelTest,['Remove towel tray',()=>$('trayTest').click()])
  acts.set(sink.userData.caddy,['Lift out caddy',()=>$('basketTest').click()])
  acts.set(sink.userData.pump,['Inspect pump',()=>jump(15),15])
@@ -2671,28 +2713,29 @@ function pickTour(e){
  acts.set(sink.userData.kick,['Remove pump guard',()=>$('jugTour').click()])
  acts.set(sink.userData.dumpEnd,['Manual dump valve',()=>notice('Capped outlet · approved dump points only')])
  acts.set(waterHardware,['Side wash fill',()=>$('capBtn').click()])
+ acts.set(plumb.masterSwitch,[powered?'Switch pump off':'Switch pump on',toggleRocker])
  acts.set(plumb.tap,[openTap?'Stop water':'Run water',()=>water(!openTap)])
- acts.set(plumb.wet,[pull?'Close dish rack':'Open dish rack',()=>slideOut(false)])
- acts.set(plumb.dry,[panPull?'Close cookware':'Open cookware',()=>slideOut(true)])
- acts.set(plumb.door,['Drinking water',()=>{greyAngle=greyAngle?0:pi/2}])
- for(const part of [plumb.fair,plumb.tank,plumb.pump,plumb.cradle,plumb.chase,plumb.loom]){
+ acts.set(plumb.wet,[pull?'Close dish rack':'Open dish rack',()=>slideOut(false),null,()=>pull?'Rack':null])
+ acts.set(plumb.dry,[panPull?'Close cookware':'Open cookware',()=>slideOut(true),null,()=>panPull?'Storage':null])
+ acts.set(plumb.door,[greyAngle?'Close service door':'Open service door',()=>{greyAngle=greyAngle?0:pi/2},null,()=>greyAngle?'Kitchen':null])
+ for(const part of [plumb.fair,plumb.tank,plumb.cradle,plumb.chase,plumb.loom]){
  if(part===plumb.fair||bayOpen)acts.set(part,[bayOpen?'Close water bay':'Open water bay',()=>setBay(!bayOpen)])
  }
  acts.set(plumb.fillCap,['See rear fill',()=>study('Fill')])
  acts.set(plumb.panelRear,['See rinse setup',()=>study('Rinse')])
  acts.set(sliderLeaf,[$('slideEntry').textContent,toggleSlide])
- acts.set(leaves[0],[rearGoal?'Close rear doors':'Open passenger rear door',()=>changeRear(rearGoal?0:1)])
- acts.set(leaves[1],[rearGoal===2?'Close driver rear door':'Open rear doors',()=>changeRear(rearGoal===2?1:2)])
+ acts.set(leaves[0],[rearGoal?'Close rear doors':'Open passenger rear door',()=>changeRear(rearGoal?0:1),null,()=>rearGoal?'Closed':null])
+ acts.set(leaves[1],[rearGoal===2?'Close driver rear door':'Open rear doors',()=>changeRear(rearGoal===2?1:2),null,()=>rearGoal===2?'Closed':null])
 
  oakDoors.forEach(({hinge},i)=>acts.set(hinge,[targets[i]?'Close cabinet':'Open cabinet',()=>{targets[i]=targets[i]?0:pi/2;doorsUI()}]))
- for(let obj of [...beds,nap])acts.set(obj,[willMove()?$('bedTour').textContent+' · move to Slider':$('bedTour').textContent,()=>$('bedTour').click(),willMove()?0:null])
+ for(let obj of [...beds,nap])acts.set(obj,[willMove()?$('bedTour').textContent+' · move to Slider':$('bedTour').textContent,()=>$('bedTour').click(),willMove()?0:null,()=>down?'6':null])
  acts.set(coverOak,[coverOak.visible?'Remove fuse cover':'Replace fuse cover',()=>$('fusesTour').click()])
  if(!coverOak.visible)for(let piece of fuseOak.children.slice(0,7))acts.set(piece,['Replace fuse cover',()=>$('fusesTour').click()])
  acts.set(board,[lidGoal?'Close sink':'Open sink',()=>$('sinkTour').click()])
  acts.set(passengerSeat,['Sit in swivel chair',()=>jump(3),3])
  acts.set(units[0],['View from cooler',()=>jump(4),4])
- acts.set(dish,[pull?'Close dish drawer':'Pull out dish drawer',()=>slideOut(false)])
- acts.set(lower,[panPull?'Close cookware drawer':'Pull out cookware drawer',()=>slideOut(true)])
+ acts.set(dish,[pull?'Close dish drawer':'Pull out dish drawer',()=>slideOut(false),null,()=>pull?'Rack':null])
+ acts.set(lower,[panPull?'Close cookware drawer':'Pull out cookware drawer',()=>slideOut(true),null,()=>panPull?'Storage':null])
  acts.set(greyHinge,[greyAngle?'Close service door':'Open service door',()=>{
  if(!greyAngle&&!sitting&&walkCam.x>49&&walkCam.x<72&&walkCam.z>19)walkCam.z=19
  greyAngle=greyAngle?0:pi/2
@@ -2702,11 +2745,42 @@ function pickTour(e){
  let m=h.object
  if(!m.isMesh||(m.material?.opacity<.35&&m!==tapTarget))continue
  let action,hidden=false
- for(;m;m=m.parent){if(!m.visible){hidden=true;break}if(acts.has(m))action=acts.get(m)}
+ for(;m;m=m.parent){if(!m.visible){hidden=true;break}if(!action&&acts.has(m))action=acts.get(m)}
  if(!hidden)return action
  }
 }
-function tap3(e){const hit=pickTour(e);if(hit){hit[1]();dirty=true;cv.title=''}}
+// Separate camper wiring route. Dimensions are a visual allowance for a removable cover.
+const chaseBase=new T.Group(),chaseLid=new T.Group(),gathered=new T.Group()
+world.add(chaseBase,chaseLid,gathered)
+box(chaseBase,87.15,57.95,35.5,2,.13,43,0x374747)
+for(let x of [86.23,88.07])box(chaseBase,x,57.46,35.5,.15,.88,43,0x526363)
+box(chaseLid,87.15,56.96,35.5,2.04,.18,43.1,0xe4dcca)
+for(let h of [15,56])box(chaseLid,87.15,56.84,h,1.06,.08,.13,0x61716f)
+for(let i=0;i<2;i++){
+ let x=86.85+i*.6
+ const path=new T.CatmullRomCurve3([[91+i*.55,9,59],[x,12.8,57.5],[x,17,57.5],[x,54,57.5],[x,57.3,57.5],[x,58.9,56.5]].map(a=>new T.Vector3(...a)),false,'catmullrom',.08)
+ chaseBase.add(new T.Mesh(new T.TubeGeometry(path,96,.145,10,false),new T.MeshStandardMaterial({color:i?0x192830:0xbf6144})))
+}
+for(let i=0;i<5;i++)box(gathered,38.5+(i%2)*.38,64+i*.39,30,.4,.45,56,0x57747b)
+function wireCover(){
+ chaseLid.visible=!chaseLid.visible
+ if(!chaseLid.visible) notice('Camper wiring to fuse bay · factory harness stays separate')
+ dirty=true
+}
+function focusPart(key){
+ const b=$('focusPart')
+ b.hidden=!key
+ if(!key)return
+ b.textContent=key==='Power'?(sceneID===16?'Replace cover':'Power detail'):key==='6'?'Sit on bed':names2[key]+' →'
+ b.onclick=()=>{if(key==='Power'&&sceneID===16){wireCover();focusPart(null)}else if(key==='Power')jump(16);else if(key==='6')jump(6);else study(key)}
+}
+function tap3(e){
+ const hit=pickTour(e)
+ focusPart(null)
+ if(!hit)return
+ hit[1]();dirty=true;cv.title=''
+ if(!inspect&&hit[3])focusPart(hit[3]())
+}
 let hoverFrame=0
 cv.addEventListener('pointermove',e=>{
  if(inspect||pointer||e.pointerType!=='mouse'||hoverFrame)return
@@ -2742,7 +2816,7 @@ cv.onpointercancel=e=>{fingers.delete(e.pointerId);pointer=null}
 cv.ondblclick=e=>{if(inspect)plumb.center(e);else zoomBy(mag>1?1/mag:1.7)}
 let wheelFraction=0,lastHeightScroll=-Infinity
 host.addEventListener('wheel',e=>{
- if(!e.shiftKey||inspect||e.ctrlKey||e.metaKey||e.target.closest('#drawer,#info'))return
+ if(!e.shiftKey||inspect||e.ctrlKey||e.metaKey||e.target.closest('#drawer,#info,#fitPanel'))return
  e.preventDefault();e.stopPropagation()
  const delta=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX
  if(e.timeStamp-lastHeightScroll>250)wheelFraction=0
@@ -2836,7 +2910,9 @@ slab(bottom,7.375,5.3125,9.875);latch(bottom,13.2,8.95)
 function vent(p,lo,hi){b(p,7.375,(lo+hi)/2,.78,14.875,hi-lo,.18,ink);for(let i=lo+.14;i<hi;i+=.32)b(p,7.375,i,.62,14.84,.125,.22,0x899c90)}
 vent(panel,10.375,12);vent(draw,27.125,28.625);vent(panel,28.75,30.25)
 b(panel,14.875,32.25,.55,29.75,3.75,.625,oak)
-b(panel,4,31.9,.16,1.17,1.6,.23,ink);b(panel,4,32.26,.032,.47,.1,.04,amber)
+const masterSwitch=g(panel)
+b(masterSwitch,4,31.9,.16,1.17,1.6,.23,ink)
+const pilot=b(masterSwitch,4,32.26,.032,.47,.1,.04,amber)
 for(let [p,y] of [[wet,12.75],[dry,1.75]]){
  b(p,L,y,11.46,13.469,.063,20.6,metal)
  for(let k of [-1,1]){
@@ -3004,10 +3080,18 @@ run(chase,[[-77.575,2.55,13.7],[-79.8,2.55,13.7],[-81,4,13],[-81,5.6,13],[-81,8,
 run(chase,[[-82.27,13.52,18.7],[-82.4,13.52,18.7],[-81.8,13.52,14.1],[-81.8,13.52,13],[-83.6,12.6,13]],.33,sky)
 cyl(chase,-81.8,13.52,14.1,.68,1.22,brass,true)
 run(chase,[[-81.8,13.52,14.1],[-81.8,13.52,11.41],[-81.8,8,11.41],[-30,8,11.41],[-27.8,8,13],[-27.8,8,24],[-26,11.6,24],[-23,11.6,27.9],[23,11.6,27.9],[24.6,12.3,23.6],[24.6,35,23.6]],.33,sky)
-run(loom,[[-14,9,20],[-14,19,22],[-23,19,24],[-27,19,20],[-79,19,20],[-79.8,14.8,20],[-80.17,14.8,17]],.16,0xb04c79)
+run(loom,[[-1.55,59,15],[-1.55,56,16],[-1.55,19,16],[-23,19,16],[-27,19,20],[-79,19,20],[-79.8,14.8,20],[-80.17,14.8,17]],.16,0xb04c79)
 pipe(hoses,[[-76,14.8,21],[-76,13.9,21],[-76.2,12.7,20.6],[-76.65,11.6,18.6],[-76,10.32,18.75]],.105,0xb04c79);b(pump,-76,14.8,20.7,.78,.78,1.1,ink)
-b(loom,-14,14,22,2,3,2,ink)
-run(loom,[[-14,15,22],[-14,19.7,22],[4,19.7,22],[4,31.9,22],[4,31.9,.5]],.108,0xb04c79)
+
+run(loom,[[-1.55,19,16],[-1.55,19.7,22],[4,19.7,22],[4,31.9,22],[4,31.9,.5]],.108,0xb04c79)
+// Proposed low service drain below tank outlet and dry-side leak detector.
+run(chase,[[-79.8,2.55,13.7],[-79.8,1.05,13.7],[-83.7,1.05,13.7]],.27,aqua)
+rod(chase,[-82.6,1.05,13.7],[-83.7,1.05,13.7],.46,brass)
+rod(chase,[-83.7,1.05,13.7],[-84,1.05,13.7],.5,ink)
+b(chase,-83.25,1.74,13.7,.28,.15,1.5,amber)
+label(fair,'DRAIN',-83.53,2.7,13.25,3.2,left)
+cyl(chase,-27.3,.45,13.5,1.16,.85,milk)
+cyl(chase,-27.3,.91,13.5,.51,.12,amber)
 const packed=g()
 portCap()
 function portCap(){rod(packed,[-84.64,12.6,13],[-85.35,12.6,13],.74,ink)}
@@ -3161,7 +3245,7 @@ function setup(n){
   studio2.add(isolationScene);isolationScene.add(pump,mount);s.removeFromParent()
   point.set(-81,7.7,-13.85);yaw=-2.22;pitch=.26;dist=10.5
  }
- if(n==='System'){point.set(-26,13,-12);tags.visible=false}
+ if(n==='System'){jug.visible=true;point.set(-26,13,-12);tags.visible=false}
  if(n==='Kitchen'){door.rotation.y=1.56}
  if(n==='Plan'){mark.visible=false}
 }
@@ -3200,10 +3284,11 @@ function animateBay(dt){
  return true
 }
 function sync(){
+ pilot.material.color.setHex(powered?amber:0x495557)
  wet.position.z=-dish.position.z;dry.position.z=-lower.position.z;door.rotation.y=greyHinge.rotation.y
  mid.children.forEach(m=>m.position.z=-11.005+(m.position.y>5?wet.position.z:dry.position.z)/2)
 }
-return {spreadMount,animateBay,tank,pump,cradle,chase,loom,insideVan,setup,render,center,explode,sync,wet,dry,tap,door,fair,fillCap,panelRear,
+return {masterSwitch,jug,packed,bar,shade,bodyPanel:panel,spreadMount,animateBay,tank,pump,cradle,chase,loom,insideVan,setup,render,center,explode,sync,wet,dry,tap,door,fair,fillCap,panelRear,
  start(){a0=yaw;b0=pitch},orbit(x,y){yaw=a0-x*.008;pitch=clamp(b0+y*.008,-1.53,1.569)}}
 })()
 let bayOpen=false
@@ -3211,7 +3296,7 @@ const bayBtn=document.createElement('button')
 bayBtn.id='bayToggle'
 $('rail').prepend(bayBtn)
 function setBay(open){
- bayOpen=open;clearAim()
+ bayOpen=open;clearAim();focusPart(open?'Frame':null)
  bayBtn.textContent=open?'Close water bay':'Open water bay'
  bayBtn.hidden=!open && sceneID!==18
  bayBtn.setAttribute('aria-expanded',String(open))
@@ -3225,21 +3310,23 @@ function syncWater(){
  plumb.sync()
 }
 world.add(flow);flow.position.set(63.725,25.5,53.9);flow.scale.y=1.43
-function hidePanels(){$('drawer').hidden=$('info').hidden=true;$('tourViews').setAttribute('aria-expanded','false')}
+function hidePanels(){$('fitPanel').hidden=true;$('fits').setAttribute('aria-expanded','false');$('drawer').hidden=$('info').hidden=true;$('tourViews').setAttribute('aria-expanded','false')}
 function linkTo(id){if(location.protocol.startsWith('http'))history.replaceState(null,'','#'+id)}
 function exitStudy(){
  linkTo('walk-'+sceneID)
  inspect='';plumb.explode(false);plumb.insideVan();host.classList.remove('study')
  $('back').hidden=$('detail').hidden=$('hint').hidden=true
+ if(bayOpen)focusPart('Frame')
  $('where').textContent=scenes[sceneID]?.[0]||'Walk';mag=1;zoomBy(1);clearAim();hidePanels()
 }
 const names2={System:'Water X-ray',Frame:'Tank bay',Pump:'Pump bay',Isolation:'Pump mount',Kitchen:'Sink cabinet',Rack:'Dish rack',Storage:'Cookware',Drinking:'Jug & spout',Closed:'Rear ports',Fill:'Fill hose',Rinse:'Board rinse',Camping:'Outdoor shower',Privacy:'Curtain'}
 function study(n){
+ focusPart(null)
  hidePanels();hideHint();clearAim();water(false);keys.clear();pad.onpointerup()
 
  linkTo(n);inspect=n;host.classList.add('study');$('where').textContent=names2[n];$('back').hidden=$('hint').hidden=false
  plumb.explode(false);plumb.setup(n);mag=1;zoomBy(1)
- let steps={System:'Frame',Frame:'Pump',Pump:'Isolation',Kitchen:'Rack',Storage:'Rack',Drinking:'Kitchen',Closed:'Fill',Fill:'Rinse',Rinse:'Camping',Camping:'Privacy',Privacy:'Closed'}
+ let steps={System:'Frame',Frame:'Pump',Pump:'Isolation',Kitchen:'Rack',Storage:'Rack',Drinking:'Kitchen',Closed:'Fill',Fill:'Rinse',Rinse:'Closed',Camping:'Privacy',Privacy:'Closed'}
  $('hint').textContent=n==='Frame'?'5″ offset · verify Code 7 before ordering':n==='Rack'?'12½ × 19″ tray · 10½″ plates':'Drag to orbit';let q=$('detail');q.hidden=false
  if(n==='Isolation'){
   let expanded=false
@@ -3255,13 +3342,24 @@ function addChoice(id,str,fn,k){
  if(k!=null){el.onpointerenter=e=>{if(!inspect&&e.pointerType==='mouse')preview(e,'Move to '+str,k)};el.onpointerleave=clearAim}
  $(id).append(el)
 }
-for(let k of [0,1,2,11,12,18,6,3,4,5,9,8,10,16,14])addChoice('spots',scenes[k][0],()=>{jump(k);placeDoors()},k)
-for(let [n,str] of Object.entries(names2))addChoice('cuts',str,()=>study(n))
-for(let id of ['bedTour','openTour','rearEntry'])$('rail').append($(id))
-for(let id of ['slideEntry','cabFabric','fusesTour','fullTour']){
- let el=$(id);$('extras').append(el);el.addEventListener('click',()=>{if(inspect)exitStudy();hidePanels()},true)
-}
+for(let k of [0,3,2,6,18,9])addChoice('spots',scenes[k][0],()=>{jump(k);placeDoors()},k)
 $('tourViews').onclick=()=>{let open=$('drawer').hidden;hidePanels();hideHint();$('drawer').hidden=!open;$('tourViews').setAttribute('aria-expanded',open)}
+$('fits').onclick=()=>{
+ const show=$('fitPanel').hidden
+ hidePanels();clearAim();if(!show)return
+ const group=['Pump','Isolation','Closed','Rinse','Fill'].includes(inspect)?'serviceCheck':
+ ['Kitchen','Rack','Drinking','Storage'].includes(inspect)?'kitchenCheck':
+ inspect?'tankCheck':[2,3,4,11,12,16].includes(sceneID)?'kitchenCheck':sceneID===18?'tankCheck':'bedCheck'
+ const panel=$('fitPanel')
+ for(let el of panel.querySelectorAll('details'))el.open=el.id===group
+ panel.querySelector('details').before($(group))
+ panel.hidden=false;panel.scrollTop=0;$('fits').setAttribute('aria-expanded','true')
+}
+$('fitDone').onclick=hidePanels
+for(const btn of $('fitPanel').querySelectorAll('[data-check]'))btn.onclick=()=>{
+ const key=btn.dataset.check
+ if(key==='6'||key==='16')jump(+key);else study(key)
+}
 $('helpTour').onclick=()=>{let open=$('info').hidden;hidePanels();$('info').hidden=!open}
 $('plus').onclick=()=>zoomBy(1.25);$('minus').onclick=()=>zoomBy(.8);$('resetZoom').onclick=()=>zoomBy(1/mag)
 $('back').onclick=exitStudy;$('tourXray').onclick=()=>study('System')
@@ -3272,6 +3370,7 @@ onresize=fitCanvas;prep();exitStudy();setBay(false);jump(0);setTimeout(hideHint,
 function goLink(id){
  // Preserve previously shared links to retired water layouts.
  if(['Original','Flat','Pillow','Slim','Section','Deck','OverArch','Spigot','BladderFlow','Basecamp'].includes(id))return jump(18)
+ if(['Camping','Privacy'].includes(id))return study('Rinse')
  if(Object.prototype.hasOwnProperty.call(names2,id))study(id)
  else if(/^walk-([0-9]|1[012468])$/.test(id))jump(+id.slice(5))
 }
