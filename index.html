@@ -2183,19 +2183,9 @@ body{padding:0;overflow:hidden;background:#e7e4da!important}
  #tour #joystick{bottom:70px}
 }
 @media(max-width:560px){#tour #rail button{padding-inline:6px}}
-</style><style>
-#tour #comparison{position:absolute;top:77px;left:50%;transform:translateX(-50%);text-align:center;padding:6px;max-width:98vw;width:max-content}
-#tour #readCase{padding:6px 4px 2px;font-size:13px;color:#fff4d7}
-#tour #comparison button{min-height:34px;padding:7px 12px}
-#tour #comparison button[aria-pressed=true]{background:#f4d59d;color:#163735}
-#tour.study #comparison{display:none}
-@media(max-width:650px){#tour #comparison{top:65px}#tour #comparison button{padding:5px 7px;font-size:12px}#tour #readCase{font-size:11px}}
-@media(max-height:500px){#tour #comparison{top:61px}#tour #comparison button{min-height:26px;padding:4px 8px}}
-</style>
-<div class="glass" id="comparison" hidden><button id="Original">Rigid tank</button> <button id="Slim">Wall case</button> <button id="sectionBtn" hidden>Section</button><div id="readCase"></div></div>
-<div id="top" class="glass bar"><span id="brand">TRANSIT / 148</span><button id="tourViews" aria-expanded="false" aria-label="Views"><small>Views</small><span id="where">Entry</span> ▾</button><button id="tourXray">X-ray</button><button id="home" aria-label="Reset view">Reset</button><button id="helpTour" aria-label="Help">?</button></div>
+</style><div id="top" class="glass bar"><span id="brand">TRANSIT / 148</span><button id="tourViews" aria-expanded="false" aria-label="Views"><small>Views</small><span id="where">Entry</span> ▾</button><button id="tourXray">X-ray</button><button id="home" aria-label="Reset view">Reset</button><button id="helpTour" aria-label="Help">?</button></div>
 <div id="presets"></div>
-<div class="glass" id="drawer" hidden><h4>COMPARE WATER BAYS</h4><div id="compareChoices" class="grid"></div><h4>WALK THROUGH</h4><div class="grid" id="spots"></div><h4>INSPECT IN 3D</h4><div class="grid" id="cuts"></div><h4>VAN CONTROLS</h4><div class="grid" id="extras"></div></div>
+<div class="glass" id="drawer" hidden><h4>WALK THROUGH</h4><div class="grid" id="spots"></div><h4>INSPECT IN 3D</h4><div class="grid" id="cuts"></div><h4>VAN CONTROLS</h4><div class="grid" id="extras"></div></div>
 <div id="zoomBar" class="glass"><button id="plus" aria-label="Zoom in">+</button><button id="resetZoom" aria-label="Reset zoom">1×</button><button id="minus" aria-label="Zoom out">−</button></div>
 <div id="rail" class="bar glass"><button id="back" hidden>← Walk</button><span id="hint" hidden>Drag to orbit</span><button id="detail" hidden></button></div>
 <div class="glass" id="heightbox"><button id="shortView" hidden></button><button id="tallView" hidden></button><button id="duck">Crouch</button><span id="levelName">Eye</span> <input id="eye" aria-label="Height in inches" type=range min=11 max=66 aria-orientation=vertical step=0.5 value=59> <span id="elev"></span></div>
@@ -2511,7 +2501,6 @@ function prep(){
 }
 function groundAt(x,z){return -21*clamp(Math.max(-z/13,(x-171)/13,(z-68)/13,-x/13),0,1)}
 function jump(k){
- leaveCompare()
  if(inspect)exitStudy()
  if(k===18){if(down)bedSet(false);setBay(true)}
  mag=1;zoomBy(1); hidePanels();clearAim()
@@ -2645,7 +2634,7 @@ function fits(x,z){
  if(x>161&&x<165)return !down&&z>=24&&z<=44
 
  if(z<8||z>59||x<17||x>161)return false
- let holes=[[13,38,0,23],[13,38,45,68],[39,54.67,37.68,65],[55.8,85.8,41.5,65],[86,109,46,65],[90,164,0,18],[90,164,compareID==='Slim'?48.5:50,68]]
+ let holes=[[13,38,0,23],[13,38,45,68],[39,54.67,37.68,65],[55.8,85.8,41.5,65],[86,109,46,65],[90,164,0,18],[90,164,50,68]]
  if(greyAngle||greyHinge.rotation.y)holes.push([56,58,27,42])
  if(panPull||lower.position.z<0||pull||dish.position.z<0)holes.push([71,86,20,42])
  if(down)holes.push([89,166,1,67])
@@ -2682,7 +2671,6 @@ function pickTour(e){
  acts.set(sink.userData.kick,['Remove pump guard',()=>$('jugTour').click()])
  acts.set(sink.userData.dumpEnd,['Manual dump valve',()=>notice('Capped outlet · approved dump points only')])
  acts.set(waterHardware,['Side wash fill',()=>$('capBtn').click()])
- acts.set(plumb.variants,[bayOpen?'Close case':'Open case',()=>setBay(!bayOpen)])
  acts.set(plumb.tap,[openTap?'Stop water':'Run water',()=>water(!openTap)])
  acts.set(plumb.wet,[pull?'Close dish rack':'Open dish rack',()=>slideOut(false)])
  acts.set(plumb.dry,[panPull?'Close cookware':'Open cookware',()=>slideOut(true)])
@@ -3121,91 +3109,16 @@ function setMode(n){
  cover.visible=n==='Storage'
  let a=poses[n];[yaw,pitch,dist]=a;point.set(...a.slice(3))
 }
-// Comparison is built in galley coordinates. Keep the normal viewer unchanged.
-const variants=g(),slim=g(variants),slimFace=g(slim),profileSpace=g(slim)
-variants.visible=false
-// 50 x 16 x 20 case. Inset 3.5 in at side posts. Clearance pocket runs full length.
-const honey=0xe6bd82
-b(slim,-50,.25,12.5,50,.5,11,honey)
-b(slim,-50,11.76,20.5,50,.5,5,honey)
-b(slim,-50,6,17.75,50,11.5,.5,oak)
-b(slim,-50,15.76,22.75,50,7.5,.5,oak)
-b(slimFace,-50,19.75,15,50,.5,16,honey)
-b(slimFace,-50,10,7.25,50,19,.5,oak)
-for(let x of [-74.75,-25.25]){
- b(slim,x,10,12.5,.5,19,10,oak)
- b(slim,x,15.76,20,.5,7.46,5,oak)
-}
-for(let x of [-71,-29])for(let y of [3,17])cyl(slimFace,x,y,6.98,.4,.08,ink,true)
-// Translucent volume, deliberately no fabric, fittings or claim of capacity.
-const section=new T.Shape()
-section.moveTo(8,.88);for(let [z,y] of [[17,.88],[17,12.4],[22,12.4],[22,19.12],[8,19.12]])section.lineTo(z,y)
-section.closePath()
-const cavity=put(profileSpace,new T.ExtrudeGeometry(section,{depth:48,bevelEnabled:false}),-74,0,0,0x119d99,true)
-cavity.rotation.y=Math.PI/2
-Object.assign(cavity.material,{transparent:true,opacity:.44,depthWrite:false})
-label(profileSpace,'SPACE ONLY',-50,10,7.91,18,0,'#15514e')
-// Retain the fixed pump and outlet but substitute the upstream plumbing.
-const sharedLine=g(variants)
-run(sharedLine,[[-82.27,13.52,18.7],[-82.65,13.52,18.7],[-82.65,13.52,14],[-83.6,12.6,13]],.33,sky)
-run(sharedLine,[[-82.65,13.52,14],[-82.65,16.4,14],[-82.65,16.4,23.2],[-20,16.4,23.2],[-17,11.6,23.5],[23,11.6,23.5],[24.6,12.3,19.6],[24.6,35,19.6]],.28,sky)
-const tapes=g()
-tapes.visible=false
-function compareWater(k,open){
- const active=k!=='';const alt=k==='Slim'
- variants.visible=alt;slim.visible=k==='Slim'
- for(let obj of [tank,cradle,chase,fair,bar,fillCap])obj.visible=!alt
- slimFace.visible=!open
- tapes.visible=active
- if(!active)return
- const edge=k==='Slim'?7:10.5,span=edge+20.81
- if(tapes.userData.edge!==edge){
-  emptyFit(tapes);tapes.userData.edge=edge
-  const mid=(edge-20.81)/2
-  b(tapes,-49,.065,mid,.27,.05,span,0x007578)
-  for(let v of [-20.81,edge])b(tapes,-49,.075,v,3.4,.07,.22,0x007578)
-  const flag=label(tapes,span.toFixed(1)+' IN',-49,.14,mid,Math.min(13,span-1),0,'#005354')
-  flag.rotation.order='YXZ';flag.rotation.y=Math.PI/2;flag.rotation.x=-Math.PI/2
- }
-}
-
 const studio2=new T.Scene()
 studio2.background=new T.Color(0xd9e6e5)
 studio2.add(new T.HemisphereLight(0xfffdf6,0xccd6dd,1.85))
 let light2=new T.DirectionalLight(0xfff4dc,1.9);light2.position.set(-30,60,45);studio2.add(light2)
-function emptyFit(obj){
- obj.traverse(o=>{if(o.material){o.material.map?.dispose();o.material.dispose();o.geometry.dispose()}})
- obj.clear()
-}
-
 let a0,b0,fit=1,split=false
 const rackScene=new T.Group()
 function packRack(){
  for(let child of [tray,deck,slots,plates])wet.add(child)
  rackScene.removeFromParent()
 }
-// Short section through the high point of the wheel housing, facing the cab.
-const sliceFit=g(studio2)
-sliceFit.visible=false
-b(sliceFit,13.25,-.45,4,30,.85,12,sand)
-b(sliceFit,-.22,11,4,.44,22,10,0xb4c2c3)
-b(sliceFit,1.75,10,8.5,3.5,20,1.3,slate)
-b(sliceFit,4,5.5,4,8,11,8,0x53696d)
-b(sliceFit,8.075,5.5,4,.15,11,.65,0x789295)
-b(sliceFit,12.75,22.22,4,25.5,.44,9,amber)
-for(const [x,y,w,h] of [[14,.25,11,.5],[6,11.76,5,.5],[8.75,6,.5,11.5],[3.75,15.76,.5,7.5],[11.5,19.75,16,.5],[19.25,10,.5,19]]){
- b(sliceFit,x,y,4,w,h,8,honey)
-}
-b(sliceFit,14,9.99,4,8.98,18.24,7.85,0x228d8b)
-b(sliceFit,7,15.76,4,5,6.72,7.85,0x228d8b)
-label(sliceFit,'11″ ARCH',4,5,0,7.5)
-label(sliceFit,'CAVITY',14,15,0,7.8)
-label(sliceFit,'22″ BED',13,23.55,0,8,0,'#92552f')
-label(sliceFit,'AISLE',24,2,0,6)
-for(let x of [3.5,19.5])rod(sliceFit,[x,-1,0],[x,-3,0],.06,ink)
-rod(sliceFit,[3.5,-2.12,0],[19.5,-2.12,0],.06,ink)
-label(sliceFit,'16″ CASE',11.5,-2.1,-.22,8)
-
 const isolationScene=new T.Group()
 function spreadMount(expanded){
  if(inspect==='Isolation'&&typeof yaw==='number'){
@@ -3219,7 +3132,7 @@ function spreadMount(expanded){
  dirty=true
 }
 function restorePlate(){
- sliceFit.visible=false;variants.visible=tapes.visible=false;s.visible=true
+ s.visible=true
  spreadMount(false)
  if(pump.parent!==s){s.add(pump,mount);isolationScene.removeFromParent()}
 }
@@ -3236,8 +3149,6 @@ function setup(n){
  restorePlate()
  drawFace(0)
  packRack();studio2.add(s);s.position.set(0,0,0);s.rotation.y=0
- if(n==='Section'){s.visible=false;sliceFit.visible=true;point.set(12,10,-3);yaw=.13;pitch=.074;dist=18.5;return}
- // Section study
  setMode(n==='Isolation'?'Pump':n==='Rack'?'Kitchen':n)
  wet.position.z=0
  if(n==='Rack'){studio2.add(rackScene);s.removeFromParent();for(let child of [tray,deck,slots,plates])rackScene.add(child);point.set(L,18,-11);yaw=-.65;pitch=.82;dist=15}
@@ -3253,7 +3164,7 @@ function setup(n){
 }
 function render(){
  let ratio=host.clientWidth/host.clientHeight
- const span={Section:17,System:70,Frame:37,Pump:11,Isolation:9,Plan:83,Rack:14,Storage:32,Kitchen:26,Fill:18,Rinse:94,Camping:109,Privacy:90,Drinking:27,Closed:14}
+ const span={System:70,Frame:37,Pump:11,Isolation:9,Plan:83,Rack:14,Storage:32,Kitchen:26,Fill:18,Rinse:94,Camping:109,Privacy:90,Drinking:27,Closed:14}
  fit=Math.max(dist,(span[inspect]||dist)/ratio)*1.07/mag
  c.top=fit;c.bottom=-fit;c.right=fit*ratio;c.left=-c.right;c.updateProjectionMatrix()
  c.position.copy(point).add(new T.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).multiplyScalar(240));c.lookAt(point)
@@ -3289,7 +3200,7 @@ function sync(){
  wet.position.z=-dish.position.z;dry.position.z=-lower.position.z;door.rotation.y=greyHinge.rotation.y
  mid.children.forEach(m=>m.position.z=-11.005+(m.position.y>5?wet.position.z:dry.position.z)/2)
 }
-return {compareWater,variants,spreadMount,animateBay,tank,pump,cradle,chase,loom,insideVan,setup,render,center,explode,sync,wet,dry,tap,door,fair,fillCap,panelRear,
+return {spreadMount,animateBay,tank,pump,cradle,chase,loom,insideVan,setup,render,center,explode,sync,wet,dry,tap,door,fair,fillCap,panelRear,
  start(){a0=yaw;b0=pitch},orbit(x,y){yaw=a0-x*.008;pitch=clamp(b0+y*.008,-1.53,1.569)}}
 })()
 let bayOpen=false
@@ -3306,7 +3217,6 @@ function setBay(open){
 bayBtn.onclick=()=>setBay(!bayOpen)
 scenes.push(['Water bay',95,26,20,136,11,52])
 function syncWater(){
- plumb.compareWater(compareID,bayOpen)
  bayBtn.hidden=!bayOpen && sceneID!==18
  sink.visible=tank.visible=waterHardware.visible=false
  plumb.sync()
@@ -3320,19 +3230,15 @@ function exitStudy(){
  $('back').hidden=$('detail').hidden=$('hint').hidden=true
  $('where').textContent=scenes[sceneID]?.[0]||'Walk';mag=1;zoomBy(1);clearAim();hidePanels()
 }
-const names2={Section:'Wall section',System:'Water X-ray',Frame:'Tank bay',Pump:'Pump bay',Isolation:'Pump mount',Kitchen:'Sink cabinet',Rack:'Dish rack',Storage:'Cookware',Drinking:'Jug & spout',Closed:'Rear ports',Fill:'Fill hose',Rinse:'Board rinse',Camping:'Outdoor shower',Privacy:'Curtain'}
+const names2={System:'Water X-ray',Frame:'Tank bay',Pump:'Pump bay',Isolation:'Pump mount',Kitchen:'Sink cabinet',Rack:'Dish rack',Storage:'Cookware',Drinking:'Jug & spout',Closed:'Rear ports',Fill:'Fill hose',Rinse:'Board rinse',Camping:'Outdoor shower',Privacy:'Curtain'}
 function study(n){
- leaveCompare()
  hidePanels();hideHint();clearAim();water(false);keys.clear();pad.onpointerup()
 
  linkTo(n);inspect=n;host.classList.add('study');$('where').textContent=names2[n];$('back').hidden=$('hint').hidden=false
  plumb.explode(false);plumb.setup(n);mag=1;zoomBy(1)
  let steps={System:'Frame',Frame:'Pump',Pump:'Isolation',Kitchen:'Rack',Storage:'Rack',Drinking:'Kitchen',Closed:'Fill',Fill:'Rinse',Rinse:'Camping',Camping:'Privacy',Privacy:'Closed'}
  $('hint').textContent=n==='Rack'?'12½ × 19″ tray · 10½″ plates':'Drag to orbit';let q=$('detail');q.hidden=false
- if(n==='Section'){
-  $('hint').textContent='Teal shows available space'
-  q.textContent='Wall case →';q.onclick=()=>selectCase('Slim',true)
- }else if(n==='Isolation'){
+ if(n==='Isolation'){
   let expanded=false
   $('hint').textContent='Amber · flexible feet'
   q.textContent='Explode mount'
@@ -3358,30 +3264,11 @@ $('plus').onclick=()=>zoomBy(1.25);$('minus').onclick=()=>zoomBy(.8);$('resetZoo
 $('back').onclick=exitStudy;$('tourXray').onclick=()=>study('System')
 $('home').onclick=()=>{if(inspect)return study(inspect)
  setBay(false);targets.fill(0);doorsUI();greyAngle=pull=panPull=0;ducked=false;slideGoal=1;rearGoal=0;water(false);if(down)bedSet(false);jump(0);placeDoors()}
-let compareID=''
-const alternatives={Original:'Rigid tank',Slim:'Wall case'}
-function selectCase(id,recenter=false){
- if(inspect)exitStudy()
- if(recenter){jump(18);Object.assign(walkCam,{x:89,z:27,y:30,yaw:.305,pitch:-.395});heightUI()}
- compareID=id;hidePanels();clearAim();hideHint();linkTo(id)
- $('comparison').hidden=false;$('where').textContent=alternatives[id]
- for(const key of Object.keys(alternatives))$(key).setAttribute('aria-pressed',id===key)
- $('readCase').textContent=id==='Slim'?'27.8″ aisle · 50 × 16 × 20″ case · bladder fit unknown':'31.3″ aisle · 24 gal rigid tank'
- $('sectionBtn').hidden=id!=='Slim'
- setBay(bayOpen);dirty=true
-}
-for(const key of Object.keys(alternatives)){
- $(key).onclick=()=>selectCase(key)
- addChoice('compareChoices',alternatives[key],()=>selectCase(key,true))
-}
-$('sectionBtn').onclick=()=>study('Section')
-function leaveCompare(){compareID='';$('comparison').hidden=true}
-
 const initial=location.hash.slice(1)
 onresize=fitCanvas;prep();exitStudy();setBay(false);jump(0);setTimeout(hideHint,5000)
 function goLink(id){
- if(["Flat","Pillow","Deck","OverArch","Spigot","BladderFlow","Basecamp"].includes(id))return selectCase("Original",true)
- if(Object.prototype.hasOwnProperty.call(alternatives,id))return selectCase(id,true)
+ // Preserve previously shared links to retired water layouts.
+ if(['Original','Flat','Pillow','Slim','Section','Deck','OverArch','Spigot','BladderFlow','Basecamp'].includes(id))return jump(18)
  if(Object.prototype.hasOwnProperty.call(names2,id))study(id)
  else if(/^walk-([0-9]|1[012468])$/.test(id))jump(+id.slice(5))
 }
