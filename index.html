@@ -2194,7 +2194,7 @@ body{padding:0;overflow:hidden;background:#e7e4da!important}
 <div id="joystick" aria-label="Drag to walk"><i>↑</i><i style="transform:rotate(90deg)">↑</i><i style="transform:rotate(180deg)">↑</i><i style="transform:rotate(270deg)">↑</i><div id="nub">MOVE</div></div>
 <div id="legend" class="glass" hidden></div>
 <div id="opts" class="bar glass"><button id="capBtn" hidden>Open fill cap</button><button id="trayTest" hidden>Try towel tray</button><button id="basketTest" hidden>Lift out caddy</button><button id="slideEntry">Close slider</button><button id="rearEntry">Open rear</button><button id="dryDoor">Dry gear</button><button id="tapTour" style="display:none">Open tap</button><button id="jugTour">Remove guard</button><button id="dishLoad">Stack plates</button><button id="dimTour">Sizes</button><button id="scaleTour">5′8″ person</button><button id="bedTour">Lower bed</button><button id="openTour">Open fronts</button><button id="sinkTour">Lift lid</button><button id="fusesTour">Fuses</button><button id="cabFabric">Close cab curtain</button><button id="fullTour">Expand</button></div>
-<div class="glass" id="info" hidden><h3>Explore the Transit</h3><p>Drag to look. Walk with the pad, arrow keys or WASD. Scroll or pinch to zoom. Shift + scroll or drag the right slider to change height.</p><p>Tap doors, cabinets, the bed or the faucet. Use Views to jump to a spot. In X-ray, drag to orbit and double-click to recenter.</p><p>Height shows camera height above the floor or ground, in inches. This is a clearance study. Verify fit in the van before building.</p><button id="closeInfo">Close</button></div>`
+<div class="glass" id="info" hidden><h3>Explore the Transit</h3><p>Drag to look. Walk with the pad, arrow keys or WASD. Scroll or pinch to zoom. Shift + scroll or drag the right slider to change height.</p><p>Tap doors, cabinets, the bed or the faucet. Use Views to jump to a spot. In X-ray, drag to orbit and double-click to recenter.</p><p>Water bay · TR-C-24 selected. Verify Code 7 feet and plate before ordering. Trial 5″ wall offset, 27.3″ aisle. Use one outlet at a time. Height shows camera height above the floor or ground, in inches. This is a clearance study. Verify fit in the van before building.</p><button id="closeInfo">Close</button></div>`
 document.body.style.overflow='hidden'
 startOak();side=0;phase=3;$('oakReserve').checked=false;$('oakLid').checked=false;$('oakTilt').value=0;refreshWall()
 host.prepend(cv);cv.id='world';cv.tabIndex=0
@@ -2634,7 +2634,7 @@ function fits(x,z){
  if(x>161&&x<165)return !down&&z>=24&&z<=44
 
  if(z<8||z>59||x<17||x>161)return false
- let holes=[[13,38,0,23],[13,38,45,68],[39,54.67,37.68,65],[55.8,85.8,41.5,65],[86,109,46,65],[90,164,0,18],[90,164,50,68]]
+ let holes=[[13,38,0,23],[13,38,45,68],[39,54.67,37.68,65],[55.8,85.8,41.5,65],[86,109,46,65],[90,164,0,18],[90,169,47.5,68]]
  if(greyAngle||greyHinge.rotation.y)holes.push([56,58,27,42])
  if(panPull||lower.position.z<0||pull||dish.position.z<0)holes.push([71,86,20,42])
  if(down)holes.push([89,166,1,67])
@@ -2958,7 +2958,7 @@ label(bar,'FILL',-83.56,15.8,13.05,3.65,left)
 run(bar,[[-83.34,18.05,13.05],[-81.45,17.9,13.05],[-79.55,15.85,14.65],[-77.575,15.18,14.65]],.91,navy)
 pipe(garden,[[-84,18.05,13.05],[-90,18.05,13.05],[-96,15,11],[-100,4,9],[-103,-20,8],[-112,-24,4],[-137,-24,1]],.41,0x287b53)
 rod(garden,[-85.8,18.05,13.05],[-88.1,18.05,13.05],.62,brass)
-run(chase,[[-33.1,14.3,20],[-30,14.6,20],[-30,19.7,20],[-30,19.7,25],[-30,19,27.5]],.27,aqua)
+run(chase,[[-33.1,14.3,20],[-30,14.6,20],[-30,19.7,20],[-30,19.7,21],[-30,19,21]],.27,aqua)
 // Rear-facing removable service plate, 9.5 across by 13.5 high
 const pumpProfile=round(-21.8,.5,9.5,13.5,.16)
 let portHole=new T.Path();portHole.absarc(-13.7,2.55,.83,0,Math.PI*2)
@@ -3003,8 +3003,8 @@ for(let [y,z] of [[10.6,14.42],[13.52,18.7]])rod(pump,[-77.7,y,z],[-78.5,y,z],.4
 run(chase,[[-77.575,2.55,13.7],[-79.8,2.55,13.7],[-81,4,13],[-81,5.6,13],[-81,8,13],[-81.55,10.6,14.42],[-82.12,10.6,14.42]],.34,aqua)
 run(chase,[[-82.27,13.52,18.7],[-82.4,13.52,18.7],[-81.8,13.52,14.1],[-81.8,13.52,13],[-83.6,12.6,13]],.33,sky)
 cyl(chase,-81.8,13.52,14.1,.68,1.22,brass,true)
-run(chase,[[-81.8,13.52,14.1],[-81.8,13.52,11.41],[-81.8,8,11.41],[-30,8,11.41],[-27.8,8,13],[-27.8,8,23.9],[-26,11.6,23.9],[23,11.6,23.9],[24.6,12.3,19.6],[24.6,35,19.6]],.33,sky)
-run(loom,[[-14,9,20],[-14,19,22],[-23,19,24],[-37,19,24],[-79,19,24],[-79.8,14.8,24],[-80.17,14.8,21]],.16,0xb04c79)
+run(chase,[[-81.8,13.52,14.1],[-81.8,13.52,11.41],[-81.8,8,11.41],[-30,8,11.41],[-27.8,8,13],[-27.8,8,24],[-26,11.6,24],[-23,11.6,27.9],[23,11.6,27.9],[24.6,12.3,23.6],[24.6,35,23.6]],.33,sky)
+run(loom,[[-14,9,20],[-14,19,22],[-23,19,24],[-27,19,20],[-79,19,20],[-79.8,14.8,20],[-80.17,14.8,17]],.16,0xb04c79)
 pipe(hoses,[[-76,14.8,21],[-76,13.9,21],[-76.2,12.7,20.6],[-76.65,11.6,18.6],[-76,10.32,18.75]],.105,0xb04c79);b(pump,-76,14.8,20.7,.78,.78,1.1,ink)
 b(loom,-14,14,22,2,3,2,ink)
 run(loom,[[-14,15,22],[-14,19.7,22],[4,19.7,22],[4,31.9,22],[4,31.9,.5]],.108,0xb04c79)
@@ -3021,7 +3021,7 @@ b(out,-84,-4,-7.5,9,5,66,slate)
 b(out,-85,-7,-7.5,10,1.6,67,ink)
 for(let z of [-38,23])b(out,-87.35,27,z,1,16,2,0x993d29)
 const nozzle=[-127,6,0]
-let helix=[[-85.15,12.6,13],[-89,6,14],[-95,8,9]]
+let helix=[[-85.15,12.6,9],[-89,6,14],[-95,8,9]]
 for(let i=0;i<=304;i++){let t=i/304,a=t*Math.PI*38;helix.push([-96-25*t,6-9*Math.sin(Math.PI*t)+1.48*Math.cos(a),9-9*t+1.48*Math.sin(a)])}
 helix.push([-125,5,0],nozzle);pipe(cold,helix,.245,navy)
 spray(cold,nozzle,-1)
@@ -3039,7 +3039,7 @@ b(camp,hx,5,hz,6.6,17.7,11.4,0x32444b);b(camp,hx-3.36,5,hz,.14,16.9,10.6,0x51707
 for(let j=0;j<5;j++)b(camp,hx-3.48,12.2-j*.52,hz,.14,.18,8,ink)
 label(camp,'HOTTAP',hx-3.51,7,hz,8,left)
 for(let z of [hz-2.6,hz+2.6])rod(camp,[hx-3.5,1,z],[hx-4.35,1,z],1.25,ink)
-pipe(camp,[[-85.15,12.6,13],[-92,4,12],[-115,-20,10],[-131,-23,20],[-150,-23,42],[hx,-14,47],[hx,-3.6,47]],.37,sky)
+pipe(camp,[[-85.15,12.6,9],[-92,4,12],[-115,-20,10],[-131,-23,20],[-150,-23,42],[hx,-14,47],[hx,-3.6,47]],.37,sky)
 const gasX=-146,gasZ=76
 cyl(camp,gasX,-18,gasZ,6.1,13,milk);cyl(camp,gasX,-10.6,gasZ,3.6,2.4,metal);cyl(camp,gasX,-8.8,gasZ,.9,1.5,brass)
 pipe(camp,[[gasX,-9,gasZ],[gasX,-17,66],[hx,-14,57],[hx,-3.6,51]],.34,ink)
@@ -3094,6 +3094,8 @@ cyl(trial,18.7,40.69,19.65,.67,.055,milk)
 b(trial,18.7,39.52,17.62,1.06,.66,3.22,0x423858)
 cyl(trial,18.7,39.05,16.28,.26,.54,metal)
 pipe(trial,[[22,20.5,7],[20,22,7],[17,22,9],[16,22,16],[17,23,19.65],[18.7,26,19.65],[18.7,35.9,19.65]],.15,navy)
+// TR-C-24 body starts 5 inches from the wall. Hardware allowance is provisional.
+for(const part of [tank,cradle,pump,mount,chase,fair,shade,bar,fillCap,panelRear,packed,garden])part.position.z+=4
 const names=['Rinse','System','Rear','Pump','Kitchen','Storage','Camping','Privacy']
 const poses={Drinking:[-.32,.32,24,17,21,-5],Fill:[-1.17,.24,16,-85,12,-13],Closed:[-1.45,.18,12,-83,12,-16],Route:[-.51,.32,14,-76,13,-13],Rinse:[-1.31,.55,74,-114,13,0],System:[-.12,.45,51,-21,13,-12],Rear:[-1.51,.21,14,-80,9,-15],Frame:[-.60,.36,25,-53,10,-10],Pump:[-1.4,.25,15,-78,9,-16],Service:[-.96,.46,24,-84,9,-15],Plan:[0,1.569,38,-42,12,7.5],Walk:[-.43,.84,32,-37,60,11],Kitchen:[-.44,.49,31,14,22,-5],Storage:[-.48,.64,35,15,18,2],Camping:[-1.78,.4,71,-125,14,-17],Privacy:[-1.74,.23,66,-126,14,-15]}
 let mode,yaw,pitch,dist,point=new T.Vector3()
@@ -3123,7 +3125,7 @@ const isolationScene=new T.Group()
 function spreadMount(expanded){
  if(inspect==='Isolation'&&typeof yaw==='number'){
   yaw=expanded?-2.64:-2.22;pitch=expanded?.38:.26
-  point.set(expanded?-82.45:-81,7.7,-17.85)
+  point.set(expanded?-82.45:-81,7.7,-13.85)
  }
  motorUnit.position.x=expanded?-5:0
  feet.position.x=expanded?-2.35:0
@@ -3152,11 +3154,12 @@ function setup(n){
  setMode(n==='Isolation'?'Pump':n==='Rack'?'Kitchen':n)
  wet.position.z=0
  if(n==='Rack'){studio2.add(rackScene);s.removeFromParent();for(let child of [tray,deck,slots,plates])rackScene.add(child);point.set(L,18,-11);yaw=-.65;pitch=.82;dist=15}
- if(n==='Frame'){body.visible=bed.visible=fair.visible=shade.visible=false;point.set(-55,10,-16)}
- if(n==='Pump'){point.set(-80.5,8,-17.5);yaw=-1.14;pitch=.22;dist=10.5;loom.visible=true}
+ if(n==='Closed'||n==='Fill')point.z+=4
+ if(n==='Frame'){body.visible=bed.visible=fair.visible=shade.visible=false;point.set(-55,10,-12)}
+ if(n==='Pump'){point.set(-80.5,8,-13.5);yaw=-1.14;pitch=.22;dist=10.5;loom.visible=true}
  if(n==='Isolation'){
   studio2.add(isolationScene);isolationScene.add(pump,mount);s.removeFromParent()
-  point.set(-81,7.7,-17.85);yaw=-2.22;pitch=.26;dist=10.5
+  point.set(-81,7.7,-13.85);yaw=-2.22;pitch=.26;dist=10.5
  }
  if(n==='System'){point.set(-26,13,-12);tags.visible=false}
  if(n==='Kitchen'){door.rotation.y=1.56}
@@ -3237,7 +3240,7 @@ function study(n){
  linkTo(n);inspect=n;host.classList.add('study');$('where').textContent=names2[n];$('back').hidden=$('hint').hidden=false
  plumb.explode(false);plumb.setup(n);mag=1;zoomBy(1)
  let steps={System:'Frame',Frame:'Pump',Pump:'Isolation',Kitchen:'Rack',Storage:'Rack',Drinking:'Kitchen',Closed:'Fill',Fill:'Rinse',Rinse:'Camping',Camping:'Privacy',Privacy:'Closed'}
- $('hint').textContent=n==='Rack'?'12½ × 19″ tray · 10½″ plates':'Drag to orbit';let q=$('detail');q.hidden=false
+ $('hint').textContent=n==='Frame'?'5″ offset · verify Code 7 before ordering':n==='Rack'?'12½ × 19″ tray · 10½″ plates':'Drag to orbit';let q=$('detail');q.hidden=false
  if(n==='Isolation'){
   let expanded=false
   $('hint').textContent='Amber · flexible feet'
