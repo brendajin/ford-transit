@@ -2184,12 +2184,25 @@ body{padding:0;overflow:hidden;background:#e7e4da!important}
 }
 #tour #caseNote{position:absolute;top:76px;left:50%;transform:translateX(-50%);padding:9px 13px;font-size:13px;max-width:94vw;width:max-content;text-align:center;pointer-events:none}
 @media(max-height:530px){#tour #caseNote{top:62px;padding:4px 8px;font-size:11px}}
-</style><div id="caseNote" class="glass" hidden></div>
+#tour #bagInputs{position:absolute;right:14px;top:76px;z-index:10;padding:12px;width:235px;max-height:68dvh;overflow:auto;touch-action:pan-y}
+#tour #bagInputs label{display:flex;justify-content:space-between;align-items:center;margin:6px 0}
+#tour #bagInputs input{width:72px;padding:7px;font-size:16px;border:none;border-radius:6px}
+#tour #fitInfo{font-size:12px;color:#f9dca5;margin:9px 0}
+#tour #caseNote{max-width:min(90vw,550px)}
+@media(max-width:560px){#tour #rail #sizeBag{font-size:12px}#tour #rail button{padding-inline:6px}}
+</style><div class="glass" id="bagInputs" hidden>
+<strong>Filled size · inches</strong>
+<label>Length<input type="number" step=".25" min="24" max="60" id="bagL" value="40"></label>
+<label>Width<input type="number" step=".25" min="14" max="42" id="bagW" value="24"></label>
+<label>Height<input type="number" step=".25" min="4" max="21" id="bagH" value="8"></label>
+<label>Cap above bag<input type="number" step=".25" min=".25" max="6" id="bagCap" value="1.5"></label>
+<label>Outlet extension<input type="number" step=".25" min="2" max="15" id="bagPort" value="7"></label>
+<div id="fitInfo"></div><button id="fitClose">Done</button></div><div id="caseNote" class="glass" hidden></div>
 <div id="top" class="glass bar"><span id="brand">TRANSIT / 148</span><button id="tourViews" aria-expanded="false" aria-label="Views"><small>Views</small><span id="where">Entry</span> ▾</button><button id="tourXray">X-ray</button><button id="home" aria-label="Reset view">Reset</button><button id="helpTour" aria-label="Help">?</button></div>
 <div id="presets"></div>
-<div class="glass" id="drawer" hidden><h4>WALK THROUGH</h4><div class="grid" id="spots"></div><h4>INSPECT IN 3D</h4><div class="grid" id="cuts"></div><h4>50 GAL · PARKED FIT STUDY</h4><div class="grid" id="pillowChoices"></div><h4>VAN CONTROLS</h4><div class="grid" id="extras"></div></div>
+<div class="glass" id="drawer" hidden><h4>WALK THROUGH</h4><div class="grid" id="spots"></div><h4>INSPECT IN 3D</h4><div class="grid" id="cuts"></div><h4>26 GAL · PARKED FIT STUDY</h4><div class="grid" id="pillowChoices"></div><h4>VAN CONTROLS</h4><div class="grid" id="extras"></div></div>
 <div id="zoomBar" class="glass"><button id="plus" aria-label="Zoom in">+</button><button id="resetZoom" aria-label="Reset zoom">1×</button><button id="minus" aria-label="Zoom out">−</button></div>
-<div id="rail" class="bar glass"><button id="back" hidden>← Walk</button><span id="hint" hidden>Drag to orbit</span><button id="detail" hidden></button></div>
+<div id="rail" class="bar glass"><button id="back" hidden>← Walk</button><span id="hint" hidden>Drag to orbit</span><button id="sizeBag" hidden>Size</button><button id="detail" hidden></button></div>
 <div class="glass" id="heightbox"><button id="shortView" hidden></button><button id="tallView" hidden></button><button id="duck">Crouch</button><span id="levelName">Eye</span> <input id="eye" aria-label="Height in inches" type=range min=11 max=66 aria-orientation=vertical step=0.5 value=59> <span id="elev"></span></div>
 <div class="glass" id="tip">Drag to look · Tap to interact</div>
 <div class="glass" id="map"><div><span>CAB</span><span>REAR</span></div><canvas id="mini" width=340 height=138></canvas><div><span id="placename">Slider</span><span>PLAN</span></div></div>
@@ -3121,7 +3134,7 @@ bladderStudy.visible=false
 function ghostBox(o,x,y,z,l,h,d,color,opacity){
  let m=b(o,x,y,z,l,h,d,color);Object.assign(m.material,{transparent:true,opacity,depthWrite:false});return m
 }
-const pc=-48
+
 // Driver arch and opposite gear envelope from Walk, plus an unloaded bed reference.
 b(shellFit,-37,-.65,-7.5,101,1.3,68,sand)
 for(let z of [-37.5,22.5]){
@@ -3130,32 +3143,56 @@ for(let z of [-37.5,22.5]){
 }
 for(let x of [-75.4,-31.4])for(let z of [-40,25])b(shellFit,x,11,z,3,22,2.7,slate)
 ghostBox(shellFit,-44,10.5,-31.155,71,21,20.69,0x24565c,.32)
-ghostBox(shellFit,-45,22.06,-7.5,72,.12,61,0xe18a42,.1)
+const bedRef=ghostBox(shellFit,-45,22.06,-7.5,72,.12,61,0xe18a42,.09)
 for(let z of [-38,23])b(shellFit,-45,22,z,72,.2,.18,0xd67f45)
-for(let x of [-70,-26])for(let z of [-13,15])b(legsFit,x,5.75,z,2,11.5,2,oak)
-b(caseFit,0,.375,0,55,.75,38,0xccaa7a)
-b(caseFit,0,.8125,0,54,.125,37,0x2d484d)
-for(let z of [-18.75,18.75])ghostBox(caseFit,0,6.625,z,55,11.75,.5,oak,.38)
-b(caseFit,27.25,6.625,0,.5,11.75,37,oak)
-for(let z of [-12,12])b(caseFit,-27.25,6.625,z,.5,11.75,13,oak)
-ghostBox(caseFit,0,12.75,0,55,.5,38,0xcca269,.16)
-// Soft envelope with welded edge. Fittings represent allowances only.
+const rampFit=g(bladderStudy),coreBag=g(bagFit),valveFit=g(bagFit),fillFit=g(bagFit)
+const trialValues=()=>['bagL','bagW','bagH','bagCap','bagPort'].map(k=>Math.min(+$(k).max,Math.max(+$(k).min,+$(k).value)))
+function emptyFit(obj){
+ obj.traverse(o=>{if(o.material){o.material.map?.dispose();o.material.dispose();o.geometry.dispose()}})
+ obj.clear()
+}
+function buildTray(l,w,H,high,raised,z,pc){
+ for(let layer of [caseFit,legsFit,rampFit])emptyFit(layer)
+ const x=l/2,d=w/2
+ b(caseFit,0,.375,0,l,.75,w,0xccaa7a)
+ b(caseFit,0,.8125,0,l-1,.125,w-1,0x2d484d)
+ for(let k of [-1,1])ghostBox(caseFit,0,.75+H/2,k*(d-.25),l,H,.5,oak,.36)
+ b(caseFit,x-.25,.75+H/2,0,.5,H,w-1,oak)
+ for(let k of [-1,1])b(caseFit,-x+.25,.75+H/2,k*(d+4.5)/2,.5,H,d-5.5,oak)
+ if(high){
+  for(let a of [-72,pc+x-1])for(let q of [z-d+1,15.5])b(legsFit,a,5.75,q,1.6,11.5,1.6,oak)
+ }
+ if(raised){
+  ghostBox(rampFit,pc,H+1.125,z,l,.75,30,0xe7c48b,.47)
+  for(let q of [-14.85,14.85])b(rampFit,pc,H+1.15,z+q,l,.75,.25,ink)
+  for(let k of [-1,1])b(rampFit,pc+k*(x-.15),H+1.17,z,.3,.75,30,0xde9139)
+ }
+}
 const surf=new T.SphereGeometry(1,80,50),arr=surf.attributes.position
 const sp=(v,e)=>Math.sign(v)*Math.pow(Math.abs(v),e)
 for(let i=0;i<arr.count;i++){
  const x=arr.getX(i),y=arr.getY(i),z=arr.getZ(i)
- arr.setXYZ(i,26*sp(x,.34),4.5*sp(y,y<0?.17:.61),18*sp(z,.34))
+ arr.setXYZ(i,20*sp(x,.34),4*sp(y,y<0?.17:.61),12*sp(z,.34))
 }
 surf.computeVertexNormals()
-const cushion=put(bagFit,surf,0,4.5,0,0x009caa);cushion.material.roughness=.53
-for(let z of [-17.93,17.93])b(bagFit,0,4.5,z,45,.14,.14,0x95c9ed)
-// Photo-informed spigot envelope. No inferred top fill or thread size.
-rod(bagFit,[-24,3.4,0],[-26.38,3.4,0],1.82,ink)
-rod(bagFit,[-26.38,3.4,0],[-28.65,3.4,0],.93,ink)
-rod(bagFit,[-28.65,3.4,0],[-30.3,3.4,0],.57,ink)
-cyl(bagFit,-28.9,3.35,0,.74,2.15,ink)
-b(bagFit,-28.9,2.1,0,1.04,.4,3.25,0x32d552)
-const markBag=label(bagFit,'52 × 36 × 9 IN',1,9.1,-2,21,0,'#114975');markBag.rotation.x=-Math.PI/2
+const cushion=put(coreBag,surf,0,4,0,0x009caa);cushion.material.roughness=.53
+for(let z of [-11.93,11.93])b(coreBag,0,4,z,34,.14,.14,0x95c9ed)
+for(let i of [-1,1])for(let j of [-1,1]){
+ const corner=new T.Shape();corner.moveTo(0,0);corner.lineTo(-i*5,0);corner.lineTo(0,-j*5);corner.closePath()
+ let eyelet=new T.Path();eyelet.absarc(-i*1.3,-j*1.3,.37,0,Math.PI*2);corner.holes.push(eyelet)
+ sheet(coreBag,corner,3.89,.22,ink);coreBag.children.at(-1).position.set(i*20,3.89,-j*12)
+ b(coreBag,15*i,6.64,9.6*j,1.25,.18,4,slate)
+}
+cyl(fillFit,0,-.31,0,1.45,.85,ink);cyl(fillFit,0,.45,0,1.05,1.1,0x181f22)
+for(const [a,bx,r,col] of [[1,-.24,1.35,ink],[-.24,-1,.83,ink],[-1,-2.25,.6,brass],[-2.25,-3.2,.72,ink],[-3.2,-5.35,.44,ink],[-5.35,-7,.32,ink]]){
+ rod(valveFit,[a,0,0],[bx,0,0],r,col)
+}
+for(let i=0;i<3;i++)rod(valveFit,[-5.65-i*.5,0,0],[-5.8-i*.5,0,0],.4,ink)
+rod(valveFit,[-1.65,0,0],[-1.65,0,-1.14],.26,brass)
+b(valveFit,-1.65,0,-1.16,1.35,.33,.33,ink)
+cyl(valveFit,-4.35,0,0,.62,1.78,ink)
+b(valveFit,-4.35,-1,0,.81,.29,2.32,0x42cf35)
+const markBag=label(coreBag,'26 GAL   /   TRIAL',-3,8.1,-1,15,0,'#114975');markBag.rotation.x=-Math.PI/2
 // Existing pump, screen and downstream tee. The pickup is a replacement, not a second source.
 const refPump=pump.clone();refPump.position.x=-4.17;wetFit.add(refPump)
 const refMount=mount.clone();refMount.position.x=-4.17;wetFit.add(refMount)
@@ -3165,32 +3202,49 @@ cyl(wetFit,-82.65,13.52,14,.7,1.4,brass,true)
 rod(wetFit,[-84.3,13.52,14],[-85.7,13.52,14],.66,ink)
 pipe(wetFit,[[-85.7,13.52,14],[-91,11,13],[-95,4,6],[-99,-8,1],[-103,2,-7],[-103,10,-9]],.33,navy)
 spray(wetFit,[-103,10,-9],-1)
-run(wetFit,[[-82.65,13.52,14],[-82.65,16.4,14],[-82.65,16.4,22.9],[-79,16.4,22.9],[-77,15,23.5],[-20,15,23.5],[-17,11.6,23.5],[23,11.6,23.5],[24.6,12.3,19.6],[24.6,35,19.6]],.33,sky)
+run(wetFit,[[-82.65,13.52,14],[-82.65,16.4,14],[-82.65,16.4,22.9],[-79,16.4,22.9],[-77.2,15,23.1],[-20,15,23.1],[-17,11.6,23.5],[23,11.6,23.5],[24.6,12.3,19.6],[24.6,35,19.6]],.33,sky)
 for(const src of [tap,tops])wetFit.add(src.clone())
 b(outsideFit,-106,-24.92,68,60,.16,44,0x436666)
 b(outsideFit,-106,-25.25,68,190,.4,115,sand)
 function caseView(n){
- const high=n==='OverArch',outside=n==='Basecamp',flowOnly=n==='BladderFlow'
- const z=outside?68:high?4:-1.7,base=outside?-24.84:high?11.5:0
+ const raised=n==='Deck',high=['OverArch','BladderFlow','Spigot'].includes(n),outside=n==='Basecamp',flowOnly=n==='BladderFlow'
+ const [L,W,H,cap,port]=trialValues()
+ const l=L+3,w=W+2,pc=-74.5+l/2,caseHeight=H+cap+.75
+ const z=outside?68:high?22.5-w/2:raised?-5.15:17.25-w/2,base=outside?-24.84:high?11.5:0
+ const aisle=high?43.31-w:38.06-w,bedGap=22-base-.875-H-cap,step=caseHeight+1.5
+ const fmt=v=>Number(v.toFixed(3))+'″'
+ const report=[]
+ if(L*W*H<6006)report.push('Too small for 26 gal')
+ if(!outside&&l>51)report.push('Check power bay')
+ if(!outside&&port+3.5>14.4)report.push('Check door swing')
+ if(raised&&w>30)report.push('Wider than deck')
+ if(!outside&&!raised&&aisle<0)report.push('Cabinet overlap')
+ if(high&&bedGap<0)report.push('Bed overlap')
+ else if(high&&bedGap<.5)report.push('Tight clearance')
+ if(raised&&step>=22)report.push('Bed overlap')
+ const result=raised?'Step '+fmt(step)+' · '+fmt(22-step)+' below bed':(high||n==='Pillow')?fmt(aisle)+' aisle · '+(bedGap<0?fmt(-bedGap)+' interference':fmt(bedGap)+' above cap'):''
+ $('caseNote').textContent=[pillowNotes[n],n==='Spigot'||flowOnly?'':result,...report].filter(Boolean).join(' · ')
+ $('caseNote').style.color=report.length?'#ffb188':'#fff8ea'
+ $('fitInfo').textContent='Trial case '+fmt(l)+' × '+fmt(w)+' · Verify loaded shape, fill access and restraints before building.'
  bladderStudy.visible=true
  shellFit.visible=caseFit.visible=!outside&&!flowOnly
- legsFit.visible=high;wetFit.visible=!outside;outsideFit.visible=outside
+ legsFit.visible=high;rampFit.visible=raised;wetFit.visible=!outside;outsideFit.visible=outside
+ buildTray(l,w,caseHeight,high,raised,z,pc)
  caseFit.position.set(pc,base,-z);bagFit.position.set(outside?-106:pc,base+(outside?0:.875),-z)
- if(n==='Spigot'){
-  shellFit.visible=false
- }
+ coreBag.scale.set(L/40,H/8,W/24);fillFit.position.set(.26*L,H,0);fillFit.scale.y=cap
+ valveFit.position.set(-L/2,H*.43,0);valveFit.scale.x=port/7
+ if(n==='Spigot')shellFit.visible=false
  if(outside){
   s.visible=true;setMode('Closed');details.visible=true
   point.set(-90,3,-28);dist=83;yaw=-2.12;pitch=.92
  }else{
-  s.visible=false
-  feed.traverse(obj=>{if(obj.isMesh||obj.isLine){obj.geometry.dispose();obj.material.dispose()}});feed.clear()
-  const Y=base+4.275,Z=z
-  rod(feed,[-78.3,Y,Z],[-79.4,Y,Z],.56,brass)
-  pipe(feed,[[-79.4,Y,Z],[-81.2,Y,Z],[-84,Y,Z+1.4],[-85,(Y+10.6)/2,8],[-84,10.6,13.5],[-82.2,10.6,14.42]],.32,aqua)
-  point.set(flowOnly?-39:-49,flowOnly?13:10,flowOnly?-5:6)
-  dist=flowOnly?46:47;yaw=flowOnly?-.22:high?-1.04:-.38;pitch=flowOnly?.68:high?.47:1.19
-  if(n==='Spigot'){point.set(-79,7,-6);yaw=-1.87;pitch=.30;dist=12}
+  s.visible=false;emptyFit(feed)
+  const Y=base+.875+H*.43,Z=z,end=-73-port
+  rod(feed,[end+.9,Y,Z],[end-.3,Y,Z],.46,metal)
+  pipe(feed,[[end-.3,Y,Z],[end-1.6,Y,Z],[end-3.2,Y-.5,Z+1],[-85,10.6,11.4],[-84,10.6,14.42],[-82.2,10.6,14.42]],.29,aqua)
+  point.set(flowOnly?-39:-51,flowOnly?13:11,flowOnly?-5:5)
+  dist=flowOnly?46:45;yaw=flowOnly?-.22:high?-.94:raised?-1.03:-.38;pitch=flowOnly?.68:high?.65:raised?.53:1.18
+  if(n==='Spigot'){point.set(-79,12,-12);yaw=-1.99;pitch=.28;dist=13}
  }
 }
 
@@ -3246,7 +3300,7 @@ function setup(n){
 }
 function render(){
  let ratio=host.clientWidth/host.clientHeight
- const span={Pillow:56,Spigot:15,OverArch:56,BladderFlow:78,Basecamp:80,System:70,Frame:37,Pump:11,Isolation:9,Plan:83,Rack:14,Storage:32,Kitchen:26,Fill:18,Rinse:94,Camping:109,Privacy:90,Drinking:27,Closed:14}
+ const span={Deck:54,Pillow:56,Spigot:15,OverArch:56,BladderFlow:78,Basecamp:80,System:70,Frame:37,Pump:11,Isolation:9,Plan:83,Rack:14,Storage:32,Kitchen:26,Fill:18,Rinse:94,Camping:109,Privacy:90,Drinking:27,Closed:14}
  fit=Math.max(dist,(span[inspect]||dist)/ratio)*1.07/mag
  c.top=fit;c.bottom=-fit;c.right=fit*ratio;c.left=-c.right;c.updateProjectionMatrix()
  c.position.copy(point).add(new T.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).multiplyScalar(240));c.lookAt(point)
@@ -3304,22 +3358,25 @@ function syncWater(){
  plumb.sync()
 }
 world.add(flow);flow.position.set(63.725,25.5,53.9);flow.scale.y=1.43
-function hidePanels(){$('drawer').hidden=$('info').hidden=true;$('tourViews').setAttribute('aria-expanded','false')}
+function hidePanels(){$('bagInputs').hidden=true;$('drawer').hidden=$('info').hidden=true;$('tourViews').setAttribute('aria-expanded','false')}
 function linkTo(id){if(location.protocol.startsWith('http'))history.replaceState(null,'','#'+id)}
 function exitStudy(){
  linkTo('walk-'+sceneID)
- inspect='';plumb.explode(false);plumb.insideVan();$('caseNote').hidden=true;host.classList.remove('study')
+ $('sizeBag').hidden=true;inspect='';plumb.explode(false);plumb.insideVan();$('caseNote').hidden=true;host.classList.remove('study')
  $('back').hidden=$('detail').hidden=$('hint').hidden=true
  $('where').textContent=scenes[sceneID]?.[0]||'Walk';mag=1;zoomBy(1);clearAim();hidePanels()
 }
-const pillowNotes={Spigot:'Rear access · valve and adapter size unverified',Pillow:'55 × 38 × 13″ trial · blocks aisle',OverArch:'24½″ trial · overlaps 22″ bed',BladderFlow:'Tank → valve → strainer → pump → tee',Basecamp:'Camp only · separate reserve on a groundsheet'}
-const names2={Pillow:'Floor case',OverArch:'Over arch',Spigot:'Spigot',BladderFlow:'Two outlets',Basecamp:'Camp reserve',System:'Water X-ray',Frame:'Tank bay',Pump:'Pump bay',Isolation:'Pump mount',Kitchen:'Sink cabinet',Rack:'Dish rack',Storage:'Cookware',Drinking:'Jug & spout',Closed:'Rear ports',Fill:'Fill hose',Rinse:'Board rinse',Camping:'Outdoor shower',Privacy:'Curtain'}
+const pillowNotes={Spigot:'Outlet trial · verify hose clearance',Pillow:'Floor trial',OverArch:'Arch trial',Deck:'Rear deck trial',BladderFlow:'Valve → strainer → pump → tee',Basecamp:'Camp reserve · separate from van'}
+$('sizeBag').onclick=()=>$('bagInputs').hidden=!$('bagInputs').hidden
+$('fitClose').onclick=hidePanels
+for(const field of $('bagInputs').querySelectorAll('input'))field.oninput=()=>{if(field.value&&+field.value>=+field.min&&+field.value<=+field.max){plumb.setup(inspect);dirty=true}}
+const names2={Pillow:'Floor case',OverArch:'Over arch',Deck:'Rear deck',Spigot:'Spigot',BladderFlow:'Two outlets',Basecamp:'Camp reserve',System:'Water X-ray',Frame:'Tank bay',Pump:'Pump bay',Isolation:'Pump mount',Kitchen:'Sink cabinet',Rack:'Dish rack',Storage:'Cookware',Drinking:'Jug & spout',Closed:'Rear ports',Fill:'Fill hose',Rinse:'Board rinse',Camping:'Outdoor shower',Privacy:'Curtain'}
 function study(n){
  hidePanels();hideHint();clearAim();water(false);keys.clear();pad.onpointerup()
- $('caseNote').hidden=!pillowNotes[n];$('caseNote').textContent=pillowNotes[n]||''
+ $('sizeBag').hidden=$('caseNote').hidden=!pillowNotes[n];$('caseNote').textContent=pillowNotes[n]||''
  linkTo(n);inspect=n;host.classList.add('study');$('where').textContent=names2[n];$('back').hidden=$('hint').hidden=false
  plumb.explode(false);plumb.setup(n);mag=1;zoomBy(1)
- let steps={Pillow:"OverArch",OverArch:"BladderFlow",BladderFlow:"Spigot",Spigot:"Basecamp",Basecamp:"Pillow",System:'Frame',Frame:'Pump',Pump:'Isolation',Kitchen:'Rack',Storage:'Rack',Drinking:'Kitchen',Closed:'Fill',Fill:'Rinse',Rinse:'Camping',Camping:'Privacy',Privacy:'Closed'}
+ let steps={Pillow:"OverArch",OverArch:"Deck",Deck:"BladderFlow",BladderFlow:"Spigot",Spigot:"Basecamp",Basecamp:"Pillow",System:'Frame',Frame:'Pump',Pump:'Isolation',Kitchen:'Rack',Storage:'Rack',Drinking:'Kitchen',Closed:'Fill',Fill:'Rinse',Rinse:'Camping',Camping:'Privacy',Privacy:'Closed'}
  $('hint').textContent=n==='Rack'?'12½ × 19″ tray · 10½″ plates':'Drag to orbit';let q=$('detail');q.hidden=false
  if(n==='Isolation'){
   let expanded=false
