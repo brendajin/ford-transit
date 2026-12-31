@@ -2088,8 +2088,6 @@ body{padding:0;overflow:hidden;background:#e7e4da!important}
 #tour #brand{display:block;font:600 11px system-ui;letter-spacing:.16em;padding:0 12px;color:#cee3df}
 #tour #where{min-width:40px;text-align:left;display:inline-block}
 #tour #tourViews{background:#f8e7c2;color:#163735;font-weight:650;gap:9px}
-#tour #heightbox{top:14px;left:auto;right:14px;flex-wrap:nowrap;height:52px}
-#tour #heightbox input#eye{width:clamp(90px,11vw,180px);height:32px;touch-action:none}
 #tour #elev{min-width:34px;font-variant-numeric:tabular-nums}
 #tour #drawer,#tour #info{position:absolute;z-index:15;left:14px;top:76px;max-width:calc(100vw - 28px);max-height:calc(100dvh - 94px);overflow:auto;width:344px;padding:16px}
 #tour #drawer h4{font:650 10px system-ui;letter-spacing:.17em;color:#accac7;margin:16px 0 8px}
@@ -2115,9 +2113,6 @@ body{padding:0;overflow:hidden;background:#e7e4da!important}
 }
 @media(max-width:790px){
 #tour #top{left:8px;top:8px;right:8px;justify-content:space-between}
-#tour #heightbox{top:66px;right:8px;left:8px;max-width:none;height:46px}
-#tour #heightbox button{font-size:12px;padding:5px 7px}
-#tour #heightbox input#eye{width:40px;min-width:36px;flex:1}
 #tour #levelName{display:none}
 #tour #tip{top:120px}
 #tour #drawer,#tour #info{top:65px;left:8px;max-height:calc(100dvh - 78px);max-width:calc(100vw - 16px)}
@@ -2128,7 +2123,7 @@ body{padding:0;overflow:hidden;background:#e7e4da!important}
 #tour #hint{display:none}
 #tour #rail button{padding:7px 9px}
 }
-@media(max-height:520px){#tour #joystick,#tour #zoomBar{bottom:8px}#tour #tip{display:none}#tour #rail{bottom:8px}#tour #heightbox{top:65px;left:8px;right:auto}#tour #heightbox input#eye{min-width:92px}}
+@media(max-height:520px){#tour #joystick,#tour #zoomBar{bottom:8px}#tour #tip{display:none}#tour #rail{bottom:8px}}
 #tour #tourViews small{font-size:10px;text-transform:uppercase;letter-spacing:.08em;opacity:.7}
 @media(max-width:430px){#tour #tourViews{gap:5px}#tour #tourViews small{display:none}#tour #tourViews:before{content:"☰"}#tour #top button{padding-inline:9px}}
 #tour #drawer:has(button:hover) ~ #hoverText{display:none}
@@ -2138,19 +2133,37 @@ body{padding:0;overflow:hidden;background:#e7e4da!important}
 #tour.study #bayToggle{display:none!important}
 @media(max-width:1050px){#tour #rail:has(#bayToggle:not([hidden])) #rearEntry{display:none}}
 @media(max-width:540px){#tour #rail:has(#bayToggle:not([hidden])) #openTour{display:none}}
+#tour #heightbox{top:clamp(80px,calc(50dvh - 206px),28dvh);right:16px;left:auto;flex-direction:column;flex-wrap:nowrap;width:52px;gap:2px;padding:10px 0}
+#tour #heightbox input#eye{writing-mode:vertical-lr;direction:rtl;width:44px;height:clamp(98px,24dvh,220px);margin:0;touch-action:none;cursor:ns-resize;accent-color:#f4d59d}
+#tour #heightbox #levelName{display:block;margin:0;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#c4dcda}
+#tour #heightbox #elev{text-align:center;font-size:12px}
+#tour #heightbox #duck{display:none}
+@media(max-width:960px){#tour #heightbox{top:26dvh}}
+@media(max-width:790px){#tour #heightbox{right:9px;top:24dvh}#tour #tip{top:76px}}
+@media(max-height:620px){
+ #tour #heightbox{top:70px;right:9px}
+ #tour #heightbox input#eye{height:clamp(62px,calc(100dvh - 230px),142px)}
+ #tour #zoomBar{display:flex;bottom:10px;right:9px}
+ #tour #map{display:none}
+ #tour #rail{max-width:calc(100vw - 280px)}
+}
+@media(max-width:680px) and (max-height:620px){
+ #tour #zoomBar{bottom:72px}#tour #rail{max-width:96vw}
+ #tour #joystick{bottom:70px}
+}
 </style>
 <div id="top" class="glass bar"><span id="brand">TRANSIT / 148</span><button id="tourViews" aria-expanded="false" aria-label="Views"><small>Views</small><span id="where">Entry</span> ▾</button><button id="tourXray">X-ray</button><button id="home" aria-label="Reset view">Reset</button><button id="helpTour" aria-label="Help">?</button></div>
 <div id="presets"></div>
 <div class="glass" id="drawer" hidden><h4>WALK THROUGH</h4><div class="grid" id="spots"></div><h4>INSPECT IN 3D</h4><div class="grid" id="cuts"></div><h4>VAN CONTROLS</h4><div class="grid" id="extras"></div></div>
 <div id="zoomBar" class="glass"><button id="plus" aria-label="Zoom in">+</button><button id="resetZoom" aria-label="Reset zoom">1×</button><button id="minus" aria-label="Zoom out">−</button></div>
 <div id="rail" class="bar glass"><button id="back" hidden>← Walk</button><span id="hint" hidden>Drag to orbit</span><button id="detail" hidden></button></div>
-<div class="glass" id="heightbox"><button id="shortView">5′4″</button><button id="tallView">5′8″</button><button id="duck">Crouch</button><span id="levelName">Eye</span> <input id="eye" aria-label="Eye level in inches" type=range min=12 max=66 step=0.5 value=59> <span id="elev"></span></div>
+<div class="glass" id="heightbox"><button id="shortView">5′4″</button><button id="tallView">5′8″</button><button id="duck">Crouch</button><span id="levelName">Eye</span> <input id="eye" aria-label="Eye level in inches" type=range min=11 max=66 aria-orientation=vertical step=0.5 value=59> <span id="elev"></span></div>
 <div class="glass" id="tip">Drag to look · Tap to interact</div>
 <div class="glass" id="map"><div><span>CAB</span><span>REAR</span></div><canvas id="mini" width=340 height=138></canvas><div><span id="placename">Slider</span><span>PLAN</span></div></div>
 <div id="joystick" aria-label="Drag to walk"><i>↑</i><i style="transform:rotate(90deg)">↑</i><i style="transform:rotate(180deg)">↑</i><i style="transform:rotate(270deg)">↑</i><div id="nub">MOVE</div></div>
 <div id="legend" class="glass" hidden></div>
 <div id="opts" class="bar glass"><button id="capBtn" hidden>Open fill cap</button><button id="trayTest" hidden>Try towel tray</button><button id="basketTest" hidden>Lift out caddy</button><button id="slideEntry">Close slider</button><button id="rearEntry">Open rear</button><button id="dryDoor">Dry gear</button><button id="tapTour" style="display:none">Open tap</button><button id="jugTour">Remove guard</button><button id="dishLoad">Stack plates</button><button id="dimTour">Sizes</button><button id="scaleTour">5′8″ person</button><button id="bedTour">Lower bed</button><button id="openTour">Open fronts</button><button id="sinkTour">Lift lid</button><button id="fusesTour">Fuses</button><button id="cabFabric">Close cab curtain</button><button id="fullTour">Expand</button></div>
-<div class="glass" id="info" hidden><h3>Explore the Transit</h3><p>Drag to look. Walk with the pad, arrow keys or WASD. Scroll or pinch to zoom. Press C to crouch.</p><p>Tap doors, cabinets, the bed or the faucet. Use Views to jump to a spot. In X-ray, drag to orbit and double-click to recenter.</p><p>Estimated eye levels are 59″ and 63″. This is a clearance study. Verify fit in the van before building.</p><button id="closeInfo">Close</button></div>`
+<div class="glass" id="info" hidden><h3>Explore the Transit</h3><p>Drag to look. Walk with the pad, arrow keys or WASD. Scroll or pinch to zoom. Drag the right slider down to crouch or up to stand. Choose your height in Views.</p><p>Tap doors, cabinets, the bed or the faucet. Use Views to jump to a spot. In X-ray, drag to orbit and double-click to recenter.</p><p>Estimated eye levels are 59″ and 63″. This is a clearance study. Verify fit in the van before building.</p><button id="closeInfo">Close</button></div>`
 document.body.style.overflow='hidden'
 startOak();side=0;phase=3;$('oakReserve').checked=false;$('oakLid').checked=false;$('oakTilt').value=0;refreshWall()
 host.prepend(cv);cv.id='world';cv.tabIndex=0
@@ -2496,8 +2509,8 @@ function heightUI(){
  $('tallView').setAttribute('aria-pressed',tallView)
  $('duck').textContent=ducked||sitting?'Stand':'Crouch'
  $('duck').setAttribute('aria-pressed',ducked)
- $('levelName').textContent=sitting?'Seat eye':'Eye'
- $('eye').value=walkCam.y;$('elev').textContent=walkCam.y+'″';dirty=true
+ $('levelName').textContent=sitting?'Seat':'Eye'
+ $('eye').max=eyeH;$('eye').value=walkCam.y;$('eye').setAttribute('aria-valuetext', walkCam.y+' inches');$('elev').textContent=walkCam.y+'″';dirty=true
 }
 function selectHeight(tall){
  tallView=tall;eyeH=tall?63:59;duckH=tall?36:34
@@ -3143,6 +3156,11 @@ function addChoice(id,str,fn,k){
 for(let k of [0,1,2,11,12,18,6,3,4,5,9,8,10,16,14])addChoice('spots',scenes[k][0],()=>{jump(k);placeDoors()},k)
 for(let [n,str] of Object.entries(names2))addChoice('cuts',str,()=>study(n))
 for(let id of ['bedTour','openTour','rearEntry'])$('rail').append($(id))
+for(let id of ['shortView','tallView']){
+ const el=$(id);el.textContent+=' height'
+ $('extras').append(el)
+ el.onclick=()=>{if(inspect)exitStudy();hidePanels();ducked=false;selectHeight(id==='tallView')}
+}
 for(let id of ['slideEntry','cabFabric','fusesTour','fullTour']){
  let el=$(id);$('extras').append(el);el.addEventListener('click',()=>{if(inspect)exitStudy();hidePanels()},true)
 }
