@@ -2194,7 +2194,7 @@ body{padding:0;overflow:hidden;background:#e7e4da!important}
 <div id="joystick" aria-label="Drag to walk"><i>↑</i><i style="transform:rotate(90deg)">↑</i><i style="transform:rotate(180deg)">↑</i><i style="transform:rotate(270deg)">↑</i><div id="nub">MOVE</div></div>
 <div id="legend" class="glass" hidden></div>
 <div id="opts" class="bar glass"><button id="capBtn" hidden>Open fill cap</button><button id="trayTest" hidden>Try towel tray</button><button id="basketTest" hidden>Lift out caddy</button><button id="slideEntry">Close slider</button><button id="rearEntry">Open rear</button><button id="dryDoor">Dry gear</button><button id="tapTour" style="display:none">Open tap</button><button id="jugTour">Remove guard</button><button id="dishLoad">Stack plates</button><button id="dimTour">Sizes</button><button id="scaleTour">5′8″ person</button><button id="bedTour">Lower bed</button><button id="openTour">Open fronts</button><button id="sinkTour">Lift lid</button><button id="fusesTour">Fuses</button><button id="cabFabric">Close cab curtain</button><button id="fullTour">Expand</button></div>
-<div class="glass" id="info" hidden><h3>Explore the Transit</h3><p>Drag to look. Walk with the pad, arrow keys or WASD. Scroll or pinch to zoom. Drag the right slider down to crouch or up to stand.</p><p>Tap doors, cabinets, the bed or the faucet. Use Views to jump to a spot. In X-ray, drag to orbit and double-click to recenter.</p><p>Height shows camera height above the floor or ground, in inches. This is a clearance study. Verify fit in the van before building.</p><button id="closeInfo">Close</button></div>`
+<div class="glass" id="info" hidden><h3>Explore the Transit</h3><p>Drag to look. Walk with the pad, arrow keys or WASD. Scroll or pinch to zoom. Shift + scroll or drag the right slider to change height.</p><p>Tap doors, cabinets, the bed or the faucet. Use Views to jump to a spot. In X-ray, drag to orbit and double-click to recenter.</p><p>Height shows camera height above the floor or ground, in inches. This is a clearance study. Verify fit in the van before building.</p><button id="closeInfo">Close</button></div>`
 document.body.style.overflow='hidden'
 startOak();side=0;phase=3;$('oakReserve').checked=false;$('oakLid').checked=false;$('oakTilt').value=0;refreshWall()
 host.prepend(cv);cv.id='world';cv.tabIndex=0
@@ -2740,6 +2740,18 @@ cv.addEventListener('pointermove',e=>{
 cv.addEventListener('pointerup',e=>{e.stopImmediatePropagation();fingers.delete(e.pointerId);if(pointer&&!dragged&&!inspect)tap3(e);pointer=null},true)
 cv.onpointercancel=e=>{fingers.delete(e.pointerId);pointer=null}
 cv.ondblclick=e=>{if(inspect)plumb.center(e);else zoomBy(mag>1?1/mag:1.7)}
+let wheelFraction=0,lastHeightScroll=-Infinity
+host.addEventListener('wheel',e=>{
+ if(!e.shiftKey||inspect||e.ctrlKey||e.metaKey||e.target.closest('#drawer,#info'))return
+ e.preventDefault();e.stopPropagation()
+ const delta=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX
+ if(e.timeStamp-lastHeightScroll>250)wheelFraction=0
+ lastHeightScroll=e.timeStamp
+ const slider=$('eye'),unit=e.deltaMode===1?24:e.deltaMode===2?240:1
+ const next=clamp(+slider.value+wheelFraction-delta*unit*.04,+slider.min,+slider.max)
+ slider.value=String(next);wheelFraction=next-Number(slider.value)
+ slider.dispatchEvent(new Event('input'));hideHint();clearAim()
+},{capture:true,passive:false})
 cv.onwheel=e=>{e.preventDefault();zoomBy(Math.exp(-clamp(e.deltaY,-120,120)*.0025))}
 const pad=$('joystick')
 function steer(e){let r=pad.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,scale=Math.max(31,Math.hypot(dx,dy));jX=dx/scale;jY=-dy/scale;$('nub').style.transform='translate('+jX*31+'px,'+(-jY*31)+'px)'}
