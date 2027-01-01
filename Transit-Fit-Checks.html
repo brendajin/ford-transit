@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transit · Fit checks</title>
+<style>
+body{margin:0 auto;padding:clamp(16px,5vw,50px);max-width:760px;background:#faf9f5;color:#153938;font:16px/1.48 system-ui}
+small{font-weight:bold;letter-spacing:.12em}h1,h2{font:normal 2.5em Georgia;margin:.3em 0}h2{font-size:1.5em}
+section{border-top:1px solid #a5b8b1;padding:12px 0;margin-top:12px}label{display:flex;align-items:flex-start;gap:10px;margin:12px 0;break-inside:avoid}
+input{width:18px;height:18px;accent-color:#185955;flex:none;margin:3px 0}
+a{color:#16615d;text-underline-offset:3px}nav{display:flex;gap:18px;flex-wrap:wrap;font-size:.9em}
+@media print{body{font:10pt/1.28 Arial;padding:0;background:white}nav{display:none}section{break-inside:avoid;margin:6px 0;padding:3px 0}label{margin:5px 0}input{width:12px;height:12px}h1{font-size:22pt}h2{font-size:14pt}}
+</style>
+<small>2019 TRANSIT &nbsp; / &nbsp; 148″ MEDIUM ROOF</small>
+<h1>Fit checks</h1>
+<p>Measure from the finished floor. These are model estimates. Verify clearances in the van before ordering parts or drilling.</p>
+<section><h2>Water bay · verify before buying</h2><label><input type="checkbox"><span><b>5″ wall offset</b> leaves about ⅜″ at the strap feet if the Code 7 mounts project 4″. Check the widest bolt, rail and bracket with a full-size template.</span></label>
+<label><input type="checkbox"><span><b>Only ¼″ over the arch</b> in the model. Check the actual pocket at both ends and the crown. Allow for up to 1.5% tank size variation.</span></label>
+<label><input type="checkbox"><span><b>1″ above the cover</b> between a 21″ bay and a 22″ bed. Cycle the loaded bed and check fittings, hose bends and panel removal. Test the 27.3″ aisle with boards.</span></label>
+<label><input type="checkbox"><span>Confirm independent anchors for 222 lb filled.</span></label>
+<label><input type="checkbox"><span>Verify underbody clearance for the 20 gal grey tank, straps, drain and valve before drilling. <a href="https://gocodeoverland.com/products/24-gallon-ford-transit-wheel-well-water-tank-center" target="_blank" rel="noopener">Tank specs ↗</a></span></label>
+<nav><a href="index.html#Frame">Inspect tank ↗</a></nav></section>
+<section><h2>Floor, bed &amp; overheads</h2><label><input type="checkbox"><span><b>Code 7 published limits</b> are 1½″ total flooring before notching and ¼″ wall panels. Confirm the medium-roof kit drawing, foam buildup and exposed factory points before closing panels. <a href="https://code7gear.com/products/transit-bed-system" target="_blank" rel="noopener">Installation notes ↗</a></span></label>
+<label><input type="checkbox"><span><b>2″ above the folded bed</b> from the 56″ allowance to the 58″ cabinet underside. Test with bedding through the entire swing. Check the galley step, doors and latches. Leave access to the black wiring harness and both fan trims.</span></label>
+<nav><a href="index.html#walk-6">See bed ↗</a></nav></section>
+<section><h2>Galley, power &amp; entry</h2><label><input type="checkbox"><span><b>12½ × 19″ tray</b> is the tray alone. Mock up slides, rim and upright 10½″ plates. Close the drawer under the counter and pull the jug out past the drain.</span></label>
+<label><input type="checkbox"><span><b>Check actual hardware.</b> Test the 2″ × 1″ removable wire cover at the galley edge with the bed folded and moving. Keep the route independent of the factory harness. Verify cable fill and bend radius before sizing.</span></label>
+<label><input type="checkbox"><span>Leave room for DELTA handles, plug bends and manufacturer ventilation clearances. Keep the splash barrier clear of vents.</span></label>
+<label><input type="checkbox"><span>Test cooler lid, swivel and full slider opening before fixing cabinets.</span></label>
+<nav><a href="index.html#Kitchen">See galley ↗</a><a href="index.html#walk-16">Wire cover ↗</a></nav></section>
+<section><h2>Plumbing &amp; service access</h2><label><input type="checkbox"><span>Keep the 5 gal drinking jug separate. The 24 gal wash tank feeds one rear demand pump. Use the sink or rear rinse one at a time.</span></label>
+<label><input type="checkbox"><span>Reach the shutoff and remove the strainer bowl with the rear doors open.</span></label>
+<label><input type="checkbox"><span>Test the low drain, gravity fill, open vent and exterior overflow.</span></label>
+<label><input type="checkbox"><span>Verify fuse, pressure ratings, leak alarm and splash barrier before closing panels. The model shows proposed locations.</span></label>
+<nav><a href="index.html#Pump">See pump ↗</a></nav></section>
+<script>
+document.querySelectorAll('input').forEach((box,i)=>{
+const key='transit-fit-v1-'+i
+try{box.checked=localStorage.getItem(key)==='yes'}catch{}
+box.onchange=()=>{try{localStorage.setItem(key,box.checked?'yes':'no')}catch{}}
+})
+</script></html>

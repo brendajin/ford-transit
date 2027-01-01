@@ -11,7 +11,7 @@
 <div id=oakControls hidden style="padding:8px 0"><select id=oakView aria-label="Cabinet view"><option>Full run</option><option>Galley step</option><option>Bed clearance</option></select> <label>Open fronts <input id=oakTilt type=range min=0 max=90 value=0 step=5> <output id=oakDegrees>0°</output></label> <label><input type=checkbox id=oakLid checked> Sink lid up</label> <label><input type=checkbox id=oakReserve checked> Bedding allowance</label> <label><input type=checkbox id=fuseOff> Remove fuse cover</label></div><div hidden id=preTools style="padding:8px 0"><select id=prView aria-label="Cabinet angle"><option>Full run</option><option>Galley</option><option>Headroom</option></select> <label><input type=checkbox id=prTall> Taller 16″ angled unit</label> <label><input type=checkbox id=prSeat checked> Dinner pose • uncheck for lid clearance</label></div><div hidden id=stepTools3 style="padding:9px 0"><select id=stepView3 aria-label="Shelf view"><option>Full run</option><option>Kitchen</option><option>Bed shelves</option><option>Sink end view</option></select> <label><input id=lidTest3 type=checkbox checked> Raise sink lid</label> <label><input id=pullNet3 type=checkbox checked> Pull down net</label></div><div hidden id=bagTools style="padding:7px 0"><nav><button id=m30>Run</button><button id=m31>One bag</button><button id=m32>End view</button><button id=m33>Pack flat</button></nav><label id=zipLabel><input type=checkbox id=zip3 checked> Open zipper</label> <label id=reserveLabel><input type=checkbox id=fuse3 checked> Reserve fuse bay</label>
 <details><label>Extra drop from loading or longer fittings <input type=range id=sag3 min=0 max=2 step=.1 value=0></label><output id=margin3>2.00″ below base · 0.80″ below open flap</output></details></div><div hidden id=pumpControls><label>Access <select id=pumpStep><option>1 · Closed</option><option>2 · Door open</option><option>3 · Guard removed</option><option>4 · Tank and drain section</option><option>5 · Exterior outlet</option><option>6 · Side wash fill</option></select></label><label><input type=checkbox id=pumpLines> Routes · teal inlet, blue outlet, pink power</label></div><div id=monoControls hidden><b>PASSENGER SIDE · TRIAL CLEARANCES</b><p id=reserveText></p><label>Slider pillar length <input id=sliderTest type=range min=3.8 max=8.8 step=.25 value=4.8></label><label>Rear return length <input id=doorTest type=range min=6 max=13 step=.25 value=8></label><label>Inward projection <input id=depthTest type=range min=3.25 max=11 step=.25 value=5></label><p id=cabNote style="color:#963e15"></p><label>Open CLAX crates · bed hidden <select id=stackN><option>1</option><option selected>2</option><option>3</option></select></label><label><input type=checkbox id=monoCut> Reveal ladder slots and wheel well</label><label><input type=checkbox id=monoPull> Slide ladders out and lift CLAX into aisle</label></div><div hidden id=wirechoices><label>Show pathway <select style="font:inherit;padding:6px" id=circuits><option value=0>Fans, camera & access</option><option value=1>Rail fit check</option><option value=2>USB-C</option><option value=5>Pump power</option></select></label></div><div id=windowWall></div><div hidden id=harnessPanel><label><input id=showUppers type=checkbox> Show soft bags</label><label><input type=checkbox id=serviceBack> Remove bags for access</label><b>YOUR SCAN · DRIVER WALL · CAB RIGHT</b></div><p id=winfo></p></article>
 <aside><b>BUILD STAGES</b><h2 id=wtitle></h2><p id=wdesc></p>
-<label><input type=checkbox id=tracksR checked> L-track study</label><label><input type=checkbox id=roofR checked> Roof bows &amp; two fan reserves</label><label><input type=checkbox id=dimR checked> 61½″ rear sill reference</label><label><input type=checkbox id=nightR> Deploy beds in furnished view</label><label><input type=checkbox id=runnerR> Removable runner</label><hr><label>Panel color <input id=tint type=color value="#e1d6c0"></label>
+<label><input type=checkbox id=tracksR checked> L-track study</label><label><input type=checkbox id=roofR checked> Roof bows &amp; two 7500Ks</label><label><input type=checkbox id=dimR checked> 61½″ rear sill reference</label><label><input type=checkbox id=nightR> Deploy beds in furnished view</label><label><input type=checkbox id=runnerR> Removable runner</label><hr><label>Panel color <input id=tint type=color value="#e1d6c0"></label>
 <label><input id=galwindow type=checkbox> Leave front driver recess open</label>
 <details><summary>Optional wrapped insert calculator</summary>
 <label><input type=number id=boardmm value=3 min=0 max=20 step=.1> Baltic birch plywood</label>
@@ -79,7 +79,7 @@
 <div id=routes></div>
 <details open>
 
-<table><tr><th>Fan</th><th>From rear</th><th>From passenger</th></tr><tr><td>Front</td><td><input id=fa aria-label="Front fan from rear" type=number min=7 max=134 step=.1 value=120></td><td><input id=ya aria-label="Front fan across" type=number min=7 max=61 step=.1 value=34></td></tr><tr><td>Rear</td><td><input id=fb aria-label="Rear fan from rear" type=number min=7 max=134 step=.1 value=56></td><td><input id=yb aria-label="Rear fan across" type=number min=7 max=61 step=.1 value=34></td></tr></table><p id=fanAlert></p></details>
+<table><tr><th>Fan</th><th>From rear</th><th>From passenger</th></tr><tr><td>Front</td><td><input id=fa aria-label="Front fan from rear" type=number min=7 max=134 step=.1 value=91></td><td><input id=ya aria-label="Front fan across" type=number min=7 max=61 step=.1 value=34></td></tr><tr><td>Rear</td><td><input id=fb aria-label="Rear fan from rear" type=number min=7 max=134 step=.1 value=31></td><td><input id=yb aria-label="Rear fan across" type=number min=7 max=61 step=.1 value=34></td></tr></table><p id=fanAlert></p></details>
 <details open>
 
 
@@ -110,7 +110,7 @@
 <hr><b>BED ASSUMPTIONS</b>
 <label>Deck underside <output id=oh></output><input id=h type=range min=17 max=39 step=.5 value=22></label>
 <label>Folded depth per side <output id=of></output><input id=f type=range min=8 max=20 step=.5 value=18></label><label>Mount allowance from wall (in)<input id=mount type=number step=.5 min=1 max=8 value=4></label><small>Start at 18″ per side with bedding. Try 16″ with bedding removed. These are planning limits. The amber outline adds end and top clearance.</small>
-<details><summary>Field measurements · inches</summary><p>Rear offsets start at the inside of the closed rear doors. Fan centers default to unknown (0). 14″ fan reserves use center coordinates. All values are trial dimensions.</p><label>Arch length<input id=ww type=number step=.1 min=30 max=39 value=35></label><label>Arch height<input id=wh type=number step=.1 min=8 max=18 value=11></label><label>Arch intrusion<input id=wp type=number step=.1 min=5 max=13 value=8></label><label>Arch center from rear<input id=station type=number step=.1 min=27 max=38 value=31></label><label>C-pillar projection<input id=lip type=number step=.1 min=0.5 max=5 value=2></label><label>Rear rib setback<input id=rear type=number step=.1 min=4 max=11 value=6></label><label>Tank gap to wall<input id=inset type=number step=.1 min=0 max=8 value=5></label><label>Tank base lift<input id=baseH type=number step=.1 min=0 max=4 value=0></label><label>Fan 1 from rear<input id=fan1 type=number step=.1 min=0 max=130 value=0></label><label>Fan 2 from rear<input id=fan2 type=number step=.1 min=0 max=130 value=0></label><label>Fan 1 from passenger<input id=fan1y type=number step=.1 min=9 max=59 value=34></label><label>Fan 2 from passenger<input id=fan2y type=number step=.1 min=9 max=59 value=34></label></details>
+<details><summary>Field measurements · inches</summary><p>Rear offsets start at the inside of the closed rear doors. Fan centers are estimated 60″ apart. 14″ fan reserves use center coordinates. All values are trial dimensions.</p><label>Arch length<input id=ww type=number step=.1 min=30 max=39 value=35></label><label>Arch height<input id=wh type=number step=.1 min=8 max=18 value=11></label><label>Arch intrusion<input id=wp type=number step=.1 min=5 max=13 value=8></label><label>Arch center from rear<input id=station type=number step=.1 min=27 max=38 value=31></label><label>C-pillar projection<input id=lip type=number step=.1 min=0.5 max=5 value=2></label><label>Rear rib setback<input id=rear type=number step=.1 min=4 max=11 value=6></label><label>Tank gap to wall<input id=inset type=number step=.1 min=0 max=8 value=5></label><label>Tank base lift<input id=baseH type=number step=.1 min=0 max=4 value=0></label><label>Fan 1 from rear<input id=fan1 type=number step=.1 min=0 max=130 value=91></label><label>Fan 2 from rear<input id=fan2 type=number step=.1 min=0 max=130 value=31></label><label>Fan 1 from passenger<input id=fan1y type=number step=.1 min=9 max=59 value=34></label><label>Fan 2 from passenger<input id=fan2y type=number step=.1 min=9 max=59 value=34></label></details>
 <nav><button id=reset>Reset</button><button id=png>Save 4K</button></nav><nav><button id=save>Save layout</button><button id=load>Load layout</button><input hidden type=file id=file accept=".json"></nav><small>Save a JSON copy to keep your changes.</small></aside></main>
 <details open></details><details open></details>
 <details></details>
@@ -1523,8 +1523,8 @@ plans=[
 ['O','Manual outlet','#bf652a',[[99,55.3,-10.85],[104.8,55.3,-10.85],[104.8,68,-10.85]],'Accessible driver-side shutoff and capped outlet. Confirm clearance and support.',[104.8,68,-10.85],[7,5]],
 ['D','Protected DC feed',feed,[[106,54,6],[108.5,54,6],[108.5,61,6],[108.5,61,23],[87.8,60,23],[87.8,60,55],[87.8,56,58],[90,56,61]],'DELTA output → source protection and disconnect → covered fuse and return block in the third upper bay. Check the output budget first.',[90,56,61],[1,8]],
 ['E','Demand pump',pump,[[90,56,61],[87.8,60,55],[87.8,60,31],[87.8,64,31],[78.8,64,31],[78.8,42,31],[78.8,43,32.4],[78.8,61,32.4],[66.35,61,32.4],[66.35,61,21],[66.35,60,19],[66.35,60,17.8]],'Proposed fused DC pair via the fascia switch. Verify source capacity and motor startup.',[78.8,42,31],[5,6]],
-['1','Front roof fan',fan,[[85.5,55,61],[85.5,62,62.8],[a,62,62.8],[a,54,67],[a,u,67]],'Separate protected pair to the front fan. Follow the existing lead to its real termination before changing it.',[a,u,67],[0,5]],
-['2','Rear roof fan','#d27a00',[[94.5,55,61],[94.5,62.4,63.4],[b,62.4,63.4],[b,54,67],[b,v,67]],'Separate protected pair to the rear fan. Keep it above the folding bed and clear of roof hardware.',[b,v,67],[0,5]],
+['1','Front 7500K',fan,[[85.5,55,61],[85.5,62,62.8],[a,62,62.8],[a,54,67],[a,u,67]],'Separate protected pair to the front fan. Follow the existing lead to its real termination before changing it.',[a,u,67],[0,5]],
+['2','Rear 7500K','#d27a00',[[94.5,55,61],[94.5,62.4,63.4],[b,62.4,63.4],[b,54,67],[b,v,67]],'Separate protected pair to the rear fan. Keep it above the folding bed and clear of roof hardware.',[b,v,67],[0,5]],
 ['C','Cooler','#8836a0',[[106,54,5],[109,54,7],[109,65.8,17],[86.8,65.8,17],[54.9,65.8,17],[54.9,65.8,8],[47,65.8,8],[47,65,8]],'Trace the existing Dometic cord to the DELTA. The rear galley chase is provisional. Verify plug end, cord length, heat clearance and port type.',[47,65,8],[-5,-2]],
 ['R','Rear camera',cam,[[106,54,7],[109,54,7],[109,62,19],[89,62,21],[89,62,55],[89,63,61],[163,63,61],[168,59,61],[168,36,61]],'Existing camera power corridor to trace. Preserve its adapter, protection and any separate display or signal cable. Rear endpoint assumed.',[168,36,61],[-3,-7]],
 
@@ -1664,8 +1664,10 @@ for(let k=x+.5;k<X;k++){let p=new T.Mesh(geom,mat);if(!roof)p.rotation.x=Math.PI
 }
 
 
-for(let x of [78,144]){
+for(let x of [81,141]){
 box(fansR,x,34,67.8,14,14,.6,0xe97752)
+box(fansR,x+3,34,72.45,23,16.5,5,0x405966)
+for(let j of [-1,1]){box(fansR,x+j*8.57,34,67.72,1.61,19.5,1.625,0xf7f5ed);box(fansR,x,34+j*8.75,67.72,15.53,2,1.625,0xf7f5ed)}
 let p=new T.Mesh(cylinderTour(5.9,5.9,1,40),new T.MeshStandardMaterial({color:0x405966}));p.position.set(x,67.8,34);fansR.add(p)}
 box(sillR,173,34,.45,.7,61.5,.5,0x008b86)
 for(let y of [3.25,64.75])box(sillR,173,y,.6,3,.5,.75,0x008b86)
@@ -1686,8 +1688,8 @@ m.dispose()}
 let [x,y,h]=pts.at(-1),p=new T.Mesh(sphereTour(1.19,20,20),new T.MeshBasicMaterial({color:ink,transparent:true,depthTest:false}));p.position.set(x,h,y);p.renderOrder=15;g.add(p)
 }
 run(0,[[106,54,6],[109,54,6],[109,62,23],hub,[89,59,55],up,cross,[163,59,62],[163,34,63]])
-run(0,[up,[78,59,62],[78,41,67]])
-run(0,[[144,59,62],[144,41,67]])
+run(0,[up,[81,59,62],[81,41,67]])
+run(0,[[141,59,62],[141,41,67]])
 run(0,[cross,[112,55,67],[112,14,67],far, [112,5,57]])
 run(0,[up,[42,59,62]])
 run(2,[hub,[90,63,56.5],[114,63,56.5],[114,54,67],[114,15,67],[114,3,60],[144,3,60],[144,2,37]])
@@ -1700,7 +1702,7 @@ run(3,[[113,54.5,2],[110.5,58,2.75],[110.5,64.9,3],[85.45,64.9,3],[84,63.75,3],[
 run(4,[[64.38,60,12.9],[63.75,60,13.1],[63.45,60,14],[63.45,60,23],[64,60,27],[65.3,59.5,31],[65.3,56.15,33],[65.3,56.15,34.5]])
 run(5,[[90,56,61],[87.8,60,55],[87.8,60,31],[87.8,64,31],[78.8,64,31],[78.8,42,31],[78.8,43,32.4],[78.8,61,32.4],[66.35,61,32.4],[66.35,61,21],[66.35,60,19],[66.35,60,17.8]])
 const tagsR=[
-[0,89,63,47,'Access',-9,-10],[0,78,41,67,'Fan 1',-13,4],[0,144,41,67,'Fan 2',14,3],[0,163,34,63,'Camera',15,-8],[0,112,32,67,'Crossover',0,12],
+[0,89,63,47,'Access',-9,-10],[0,81,41,67,'7500K front',-13,4],[0,141,41,67,'7500K rear',14,3],[0,163,34,63,'Camera',15,-8],[0,112,32,67,'Crossover',0,12],
 [1,77,50.5,65.25,'2 ceiling tracks',-6,17],[1,101,63,62,'Main harness*',2,-17],
 [2,44,66,42,'Work × 2',-4,9],[2,144,66,37,'Bed USB',14,8],[2,144,2,37,'Bed USB',-4,-12],[2,94,12,16,'Slider',-10,-8],[2,165,19.8,16,'Rear',11,-8]]
 for(let [k,x,y,h,txt,dx,dy] of tagsR){
@@ -1941,7 +1943,7 @@ for(let [k,n] of [['wd',-1],['wallP',1],['ws',0]])setactive(k,side===n)
 for(let k=0;k<4;k++)setactive('w'+k,k===phase)
 $('wtitle').textContent=choices[phase]
 $('wdesc').textContent=['Existing cabinetry and finishes removed. The bare deck and stamped ribs are schematic.','Two 118″ ceiling tracks are proposed. Leave the existing wall harness untouched. Keep the passenger side open. Dark posts reserve Code 7 space. Toggle the roof off to isolate the amber L-track.','Reuse the original plastic inserts where they fit. Panel outlines are provisional. The floor is continuous sheet vinyl. The white panel protects the sink wall.','Five plywood fronts at two heights. The fuse panel is inside the first short cabinet. Check the bed swing with bedding.'][phase]
-$('winfo').textContent='Teal bar · 61½″ measured at the rear sill only. Amber · two ceiling tracks. Coral · estimated fan openings when roof is shown. '+(phase===3?'Bed datum '+$('h').value+'″ above proposed floor. DELTA 2 Max top 12.01″ above floor. Verify end plugs, ventilation and restraints. Short cabinet underside 58″. The 34″ folded allowance reaches 56″ at the 22″ bed setting. Allow for hardware and bedding within the 2″ gap.':'')
+$('winfo').textContent='Teal bar · 61½″ measured at the rear sill only. Amber · two ceiling tracks. Coral · 7500K openings (estimated) when roof is shown. '+(phase===3?'Bed datum '+$('h').value+'″ above proposed floor. DELTA 2 Max top 12.01″ above floor. Verify end plugs, ventilation and restraints. Short cabinet underside 58″. The 34″ folded allowance reaches 56″ at the 22″ bed setting. Allow for hardware and bedding within the 2″ gap.':'')
 setactive('topR',planR);if(planR)setactive('ws',false)
 panelize();window.linerDraw()
 }
@@ -2311,6 +2313,13 @@ body{padding:0;overflow:hidden;background:#e7e4da!important}
 #tour button:hover,#tour a:hover{background:#ffffff27}
 #tour button.active,#tour button[aria-pressed=true]{background:#f4d59d;color:#203733}
 #tour .bar{display:flex;align-items:center;gap:5px;padding:6px;position:absolute}
+#tour #fanPanel{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:6px;z-index:6;gap:4px;grid-template-columns:auto auto auto}
+#tour:not(.study) #fanPanel:not([hidden]){display:grid}
+#tour #fanPanel button{justify-content:center;font:600 12px system-ui;padding:8px;min-height:36px}
+#tour #fanPanel .active{background:#f8e7c2;color:#153431}
+#tour:has(#fanPanel:not([hidden])) :is(#opts,#map,#tip,#legend){display:none!important}
+@media(max-width:650px) and (min-height:510px){#tour:has(#fanPanel:not([hidden])) :is(#joystick,#zoomBar){bottom:calc(155px + env(safe-area-inset-bottom))}}
+@media(max-height:509px){#tour #fanPanel{bottom:3px}#tour #fanPanel button{min-height:26px;padding:4px}}
 #tour #top{top:14px;left:14px;right:14px;justify-content:space-between}
 #tour #presets{display:flex;gap:4px;overflow:auto;scrollbar-width:none;touch-action:pan-x}
 #tour #brand{font:21px Georgia;padding:0 10px}
@@ -2363,7 +2372,7 @@ body{padding:0;overflow:hidden;background:#e7e4da!important}
 #tour #joystick{bottom:20px}
 #tour #tip{top:80px}
 #tour #legend{white-space:normal;text-align:center;width:max-content;max-width:60vw}
-#tour.study :is(#map,#joystick,#heightbox,#tip,#legend,#bedTour,#openTour,#rearEntry,#tourXray){display:none!important}
+#tour.study :is(#map,#joystick,#heightbox,#tip,#legend,#bedTour,#openTour,#rearEntry){display:none!important}
 #tour #back{background:#f8e7c2;color:#153431}
 #tour.study #zoomBar{bottom:90px}
 #tour #hint{font-size:12px;color:#dcf2ec;padding:0 6px}
@@ -2413,51 +2422,23 @@ body{padding:0;overflow:hidden;background:#e7e4da!important}
  #tour #joystick{bottom:70px}
 }
 @media(max-width:560px){#tour #rail button{padding-inline:6px}}
-#tour #fitPanel{position:absolute;top:74px;left:12px;width:min(370px,calc(100vw - 24px));max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;z-index:18;padding:0 16px 12px;color:white;font:14px/1.45 system-ui}
-#tour #fitPanel header{position:sticky;top:0;background:#102d30;display:flex;align-items:center;justify-content:space-between;padding:10px 0}
-#tour #fitPanel p{margin:6px 0 12px;color:#e3efec}
-#tour #fitPanel details{padding:0 0 6px;margin:0;border:0;border-top:1px solid #ffffff38;background:none}
-#tour #fitPanel summary{cursor:pointer;padding:12px 0 6px;color:#ffdda2;font-weight:650}
-#tour #fitPanel a{color:#fae0af}
-#tour #fitPanel b{color:white}
 @media(max-width:485px){#tour #top{gap:2px}#tour #top button{font-size:12px;padding-inline:6px}#tour #tourViews{min-width:0;overflow:hidden}#tour #where{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#tour #top button:not(#tourViews){flex-shrink:0}}
 #tour.study #focusPart{display:none}
 #tour #rail:not(:has(button:not([hidden]))){display:none}
 #tour #focusPart{background:#f8e7c2;color:#153431}
-</style><div id="top" class="glass bar"><span id="brand">TRANSIT / 148</span><button id="tourViews" aria-expanded="false" aria-label="Views"><small>Views</small><span id="where">Entry</span> ▾</button><button id="tourXray">X-ray</button><button id="fits" aria-controls="fitPanel" aria-expanded="false">Fit checks</button><button id="home" aria-label="Reset view">Reset</button><button id="helpTour" aria-label="Help">?</button></div>
+</style><div id="top" class="glass bar"><span id="brand">TRANSIT / 148</span><button id="tourViews" aria-expanded="false" aria-label="Views"><small>Views</small><span id="where">Entry</span> ▾</button></div>
 <div id="presets"></div>
 <div class="glass" id="drawer" hidden><h4>WALK THROUGH</h4><div class="grid" id="spots"></div></div>
 <div id="zoomBar" class="glass"><button id="plus" aria-label="Zoom in">+</button><button id="resetZoom" aria-label="Reset zoom">1×</button><button id="minus" aria-label="Zoom out">−</button></div>
 <div id="rail" class="bar glass"><button id="focusPart" hidden></button><button id="back" hidden>← Walk</button><span id="hint" hidden>Drag to orbit</span><button id="detail" hidden></button></div>
-<aside class="glass" id="fitPanel" hidden aria-label="Fit checks">
-<header><strong>Before you build</strong><button id="fitDone">Close</button></header>
-<p>Measure from the finished floor. Use the gaps below to spot tight fits. They’re estimates, not safe minimums.</p>
-<details id="tankCheck"><summary>Water bay · verify before buying</summary>
-<p><b>5″ wall offset</b> leaves about ⅜″ at the strap feet if the Code 7 mounts project 4″. Check the widest bolt, rail and bracket with a full-size template.</p>
-<p><b>Only ¼″ over the arch</b> in the model. Check the actual pocket at both ends and the crown. Allow for up to 1.5% tank size variation.</p>
-<p><b>1″ above the cover</b> between a 21″ bay and a 22″ bed. Cycle the loaded bed and check fittings, hose bends and panel removal. Test the 27.3″ aisle with boards.</p>
-<p>Confirm independent anchors for 222 lb filled. Verify underbody clearance for the 20 gal grey tank, straps, drain and valve before drilling. <a href="https://gocodeoverland.com/products/24-gallon-ford-transit-wheel-well-water-tank-center" target="_blank" rel="noopener">Tank specs ↗</a></p>
-<button data-check="Frame">Inspect tank</button></details>
-<details id="bedCheck"><summary>Floor, bed &amp; overheads</summary>
-<p><b>Code 7 published limits</b> are 1½″ total flooring before notching and ¼″ wall panels. Confirm the medium-roof kit drawing, foam buildup and exposed factory points before closing panels. <a href="https://code7gear.com/products/transit-bed-system" target="_blank" rel="noopener">Installation notes ↗</a></p>
-<p><b>2″ above the folded bed</b> from the 56″ allowance to the 58″ cabinet underside. Test with bedding through the entire swing. Check the galley step, doors and latches. Leave access to the black wiring harness and both fan trims.</p>
-<button data-check="6">See bed</button></details>
-<details id="kitchenCheck"><summary>Galley, power &amp; entry</summary>
-<p><b>12½ × 19″ tray</b> is the tray alone. Mock up slides, rim and upright 10½″ plates. Close the drawer under the counter and pull the jug out past the drain.</p>
-<p><b>Check actual hardware.</b> Test the 2″ × 1″ removable wire cover at the galley edge with the bed folded and moving. Keep the route independent of the factory harness. Verify cable fill and bend radius before sizing. Leave room for DELTA handles, plug bends and manufacturer ventilation clearances. Keep the splash barrier clear of vents. Test cooler lid, swivel and full slider opening before fixing cabinets.</p>
-<button data-check="Kitchen">See galley</button> <button data-check="16">Wire cover</button></details>
-<details id="serviceCheck"><summary>Plumbing &amp; service access</summary>
-<p>Keep the 5 gal drinking jug separate. The 24 gal wash tank feeds one rear demand pump. Use the sink or rear rinse one at a time.</p>
-<p>Reach the shutoff and remove the strainer bowl with the rear doors open. Test the low drain, gravity fill, open vent and exterior overflow. Verify fuse, pressure ratings, leak alarm and splash barrier before closing panels. The model shows proposed locations.</p>
-<button data-check="Pump">See pump</button></details>
-</aside>
-<div class="glass" id="heightbox"><button id="shortView" hidden></button><button id="tallView" hidden></button><button id="duck">Crouch</button><span id="levelName">Eye</span> <input id="eye" aria-label="Height in inches" type=range min=11 max=66 aria-orientation=vertical step=0.5 value=59> <span id="elev"></span></div>
+
+<div class="glass" id="heightbox"><button id="shortView" hidden></button><button id="tallView" hidden></button><button id="duck">Crouch</button><span id="levelName">Eye</span> <input id="eye" aria-label="Height in inches" type=range min=11 max=150 aria-orientation=vertical step=0.5 value=59> <span id="elev"></span></div>
 <div class="glass" id="tip">Drag to look · Tap to interact</div>
 <div class="glass" id="map"><div><span>CAB</span><span>REAR</span></div><canvas id="mini" width=340 height=138></canvas><div><span id="placename">Slider</span><span>PLAN</span></div></div>
 <div id="joystick" aria-label="Drag to walk"><i>↑</i><i style="transform:rotate(90deg)">↑</i><i style="transform:rotate(180deg)">↑</i><i style="transform:rotate(270deg)">↑</i><div id="nub">MOVE</div></div>
 <div id="legend" class="glass" hidden></div>
 <div id="opts" class="bar glass"><button id="capBtn" hidden>Open fill cap</button><button id="trayTest" hidden>Try towel tray</button><button id="basketTest" hidden>Lift out caddy</button><button id="slideEntry">Close slider</button><button id="rearEntry">Open rear</button><button id="dryDoor">Dry gear</button><button id="tapTour" style="display:none">Open tap</button><button id="jugTour">Remove guard</button><button id="dishLoad">Stack plates</button><button id="dimTour">Sizes</button><button id="scaleTour">5′8″ person</button><button id="bedTour">Lower bed</button><button id="openTour">Open fronts</button><button id="sinkTour">Lift lid</button><button id="fusesTour">Fuses</button><button id="cabFabric">Close cab curtain</button><button id="fullTour">Expand</button></div>
-<div class="glass" id="info" hidden><h3>Explore the Transit</h3><p>Drag to look. Walk with the pad, arrow keys or WASD. Scroll or pinch to zoom. Shift + scroll or drag the right slider to change height.</p><p>Tap doors, cabinets or the bed to open and close them. Tap the pale strip above the DELTA to uncover the wires. Select a detail when it appears. Use Views to jump to a spot. In X-ray, drag to orbit and double-click to recenter.</p><p>Water bay · TR-C-24 selected. Verify Code 7 feet and plate before ordering. Trial 5″ wall offset, 27.3″ aisle. Use one outlet at a time. Height shows camera height above the floor or ground, in inches. This is a clearance study. Verify fit in the van before building.</p><button id="closeInfo">Close</button></div>`
+`
 document.body.style.overflow='hidden'
 startOak();side=0;phase=3;$('oakReserve').checked=false;$('oakLid').checked=false;$('oakTilt').value=0;refreshWall()
 host.prepend(cv);cv.id='world';cv.tabIndex=0
@@ -2479,7 +2460,46 @@ for(let x of [39,66,91,133,155,166])paint(x,34,68.51,.09,47,.06,0xbab8ae)
 function discWalk(x,z,y,r,h,c){
  let mesh=new T.Mesh(cylinderTour(r,r,h,54),new T.MeshStandardMaterial({color:c}));mesh.position.set(x,y,z);world.add(mesh);return mesh
 }
-for(let x of [78,144]){
+// Flatline rack study, inches from cab datum. Bare bars only.
+for(const z of [4.5,63.5]){
+ paint(106.5,z,71,123,1,3,iron)
+ for(let x of [47.25,54.75,60.75,100.25,121]){
+ paint(x,z,72.6,2.3,1.4,.3,0x83979a)
+ }
+}
+for(let x of [47.25,54.75,60.75,100.25,121]){
+ paint(x,34,71.7,2,58,1.5,iron)
+ paint(x,34,72.47,.26,57,.05,0x809698)
+}
+const ventShades=[]
+for(let x of [81,141]){
+ const frame=new T.Group(),blind=new T.Group();world.add(frame,blind)
+ const housing=new T.Group(),hood=new T.Group()
+ world.add(housing);housing.add(hood)
+ hood.position.set(x-8.5,72,34)
+ ventShades.push({frame,blind,housing,hood,name:x===81?'Front':'Rear',lid:false,shade:false,travel:0,draw:0})
+ blind.visible=false
+ for(let j of [-1,1]){
+ box(frame,x+j*8.17,34,67.7175,2.41,19.5,1.625,0xf5f3ed,false)
+ box(frame,x,34+j*8.375,67.7175,13.93,2.75,1.625,0xf5f3ed,false)
+ box(frame,x,34+j*8.375,66.89,10,.35,.05,0xfff0bf,false)
+ }
+ blind.position.set(x+7,67.19,34)
+ box(blind,-7,0,0,14,14,.08,0xd4cdbd,false)
+ box(blind,-13.82,0,-.08,.35,13.9,.14,0x887f70,false)
+ for(let i=1;i<14;i++)box(blind,-i,0,-.05,.04,13.9,.03,0xbdb39f,false)
+ box(frame,x+6.8,34,67.1,.37,13.9,.31,0x767b77,false)
+ box(housing,x,34,70.35,16.45,16.45,.8,0xd4dcdb,false)
+ box(housing,x,34,71.35,15.6,15.6,1.25,iron,false)
+ box(hood,11.5,0,2.4,23,16.5,1.1,0x344f59,false)
+ box(hood,11.5,0,.92,22.8,16.2,1.9,0x1e323a,false)
+ for(let j of [-1,1]){
+ box(hood,11.5,j*7.55,2.95,21,.44,.14,0x607982,false)
+ for(let i=0;i<6;i++)box(hood,16+i*1.1,j*8.14,.9,.51,.1,1.45,0x101f23,false)
+ }
+ for(let i=-4;i<=4;i++)box(hood,17.8,i*1.5,2.98,7,.85,.09,0x192e36,false)
+ for(let i of [-1,1])box(hood,1,i*5,0,1,2,.8,0x819597,false)
+ const firstFanPart=world.children.length
  slab(world,x,34,68.28,14.6,14.6,.49,.89,0xfefbf4)
  discWalk(x,34,68,6.15,.29,0x4c5956);discWalk(x,34,67.82,5.66,.21,0x374140)
  for(let j=0;j<12;j++){
@@ -2487,6 +2507,7 @@ for(let x of [78,144]){
  let m=paint(x+Math.cos(a)*3.2,34+Math.sin(a)*3.2,67.66,4.72,.13,.13,0xb7bbb1);m.rotation.y=-a}
  discWalk(x,34,67.58,1.35,.31,natural)
  for(let r of [2.9,4.4,5.6]){let m=new T.Mesh(torusTour(r,.07,6,60),new T.MeshStandardMaterial({color:0xb7bbb1}));m.rotation.x=pi/2;m.position.set(x,67.62,34);world.add(m)}
+for(const part of world.children.slice(firstFanPart))frame.add(part)
 }
 const leaves=[],shellPaint=0xe3e9e6
 for(let sideIndex of [0,1]){
@@ -2764,8 +2785,50 @@ function prep(){
  coverOak.visible=$('fusesTour').getAttribute('aria-pressed')!=='true'
  dirty=true;fitCanvas()
 }
+let liftOrigin=null
+scenes[20]=['Front fan',81,34,48,81,67,34]
+scenes[21]=['Rear fan',141,34,48,141,67,34]
 function groundAt(x,z){return -21*clamp(Math.max(-z/13,(x-171)/13,(z-68)/13,-x/13),0,1)}
+const fanPanel=document.createElement('div')
+fanPanel.id='fanPanel';fanPanel.className='glass';fanPanel.hidden=true
+host.append(fanPanel)
+function fanButton(title,fn){
+ const b=document.createElement('button');b.textContent=title;b.onclick=fn;fanPanel.append(b);return b
+}
+fanButton('Hide fan controls',()=>{fanPanel.hidden=true}).style.gridColumn='1 / -1'
+for(const [i,v] of ventShades.entries()){
+ v.view=fanButton(v.name+' ↑',()=>jump(20+i))
+ v.view.title='Look up at '+v.name.toLowerCase()+' fan'
+ v.buttons={}
+ for(const key of ['lid','shade'])v.buttons[key]=fanButton('',()=>ventToggle(v,key))
+}
+function ventUI(){
+
+ for(const [i,v] of ventShades.entries()){
+ v.view.classList.toggle('active',sceneID===20+i)
+ for(const key of ['lid','shade']){
+ const title=(key==='shade'?v.shade:!v.lid)?'Open ':'Close '
+ v.buttons[key].textContent=title+key
+ v.buttons[key].setAttribute('aria-label',v.name+' '+title+key)
+ }}
+}
+function ventToggle(v,key){
+ v[key]=!v[key];fanPanel.hidden=false;ventUI();dirty=true
+}
+function animateFans(dt){
+ for(const v of ventShades){
+ if(v.travel!==+v.lid){
+ v.travel+=clamp(+v.lid-v.travel,-dt*1.8,dt*1.8)
+ v.hood.rotation.z=v.travel*Math.asin(4.3/23);dirty=true
+ }
+ if(v.draw!==+v.shade){
+ v.draw+=clamp(+v.shade-v.draw,-dt*2.3,dt*2.3)
+ v.blind.visible=v.draw>0;v.blind.scale.x=Math.max(.001,v.draw);dirty=true
+ }
+ }}
 function jump(k){
+ liftOrigin=null;fanPanel.hidden=k<20
+
  if(k!==16)chaseLid.visible=true;focusPart(null)
  if(inspect)exitStudy()
  if(k===18){if(down)bedSet(false);setBay(true)}else setBay(false)
@@ -2797,6 +2860,8 @@ function jump(k){
  $('legend').hidden=true;sceneID=k;$('opts').scrollLeft=0;sitting=[3,4,6].includes(k)
  let [name,x,z,y,X,Y,Z]=scenes[k];if([7,11,13,15,18].includes(k))ducked=true;if(k===2||k===4||k===7){scaleRef.visible=false;$('scaleTour').setAttribute('aria-pressed',false)}if(sitting)ducked=false;y=k===18?20:k===17?32:k===13?21:k===16?30:k===14?11:k===15?22:sitting?y-(tallView?0:2):ducked?duckH:eyeH
  Object.assign(walkCam,{x,z,y,yaw:Math.atan2(Z-z,X-x),pitch:Math.atan2(Y-y-groundAt(x,z),Math.hypot(X-x,Z-z))})
+ if(k===20||k===21)Object.assign(walkCam,{y:48,yaw:0,pitch:1.569})
+ ventUI()
  $('placename').textContent=name;heightUI()
  Array.from($('presets').children).forEach((el,i)=>el.classList.toggle('active',el.textContent===name))
  dirty=true
@@ -2808,8 +2873,7 @@ function heightUI(){
  $('tallView').setAttribute('aria-pressed',tallView)
  $('duck').textContent=ducked||sitting?'Stand':'Crouch'
  $('duck').setAttribute('aria-pressed',ducked)
- $('levelName').textContent='Height'
- $('eye').max=66;$('eye').value=walkCam.y;$('eye').setAttribute('aria-valuetext', walkCam.y+' inches');$('elev').textContent=walkCam.y+'″';dirty=true
+ $('levelName').textContent='Height';$('eye').value=walkCam.y;$('eye').setAttribute('aria-valuetext', walkCam.y+' inches');$('elev').textContent=walkCam.y+'″';dirty=true
 }
 function selectHeight(tall){
  tallView=tall;eyeH=tall?63:59;duckH=tall?36:34
@@ -2819,12 +2883,41 @@ function selectHeight(tall){
 $('shortView').onclick=()=>selectHeight(false)
 $('tallView').onclick=()=>selectHeight(true)
 $('duck').onclick=()=>{
+ if(liftOrigin){setHeight(duckH);return}
  if(sitting){jump(down?0:2);return}
  ducked=!ducked;walkCam.y=ducked?duckH:eyeH
  if([2,7,11,12,18].includes(sceneID)){let [,,z,,X,Y,Z]=scenes[sceneID];walkCam.pitch=Math.atan2(Y-walkCam.y,Math.hypot(X-walkCam.x,Z-walkCam.z))}
  heightUI()
 }
-$('eye').oninput=e=>{walkCam.y=+e.target.value;if(!sitting&&walkCam.y>=52)eyeH=walkCam.y;ducked=walkCam.y<52;heightUI()}
+function setHeight(y){
+ const c=walkCam
+ if(y>65&&!liftOrigin){
+  liftOrigin={...c,wasSeated:sitting}
+  sitting=false
+ }
+ c.y=y
+ if(liftOrigin){
+  const o=liftOrigin
+  const altitude=y+groundAt(c.x,c.z)
+  const t=clamp((altitude-65)/22,0,1),blend=t*t*(3-2*t)
+  if(!o.free||t<1){
+   const dx=111-c.x,dz=34-c.z
+   const turn=Math.atan2(dz,dx)-o.yaw
+   c.yaw=o.yaw+Math.atan2(Math.sin(turn),Math.cos(turn))*blend
+   c.pitch=o.pitch+(-Math.atan2(Math.max(8,altitude-72),Math.max(1,Math.hypot(dx,dz)))-o.pitch)*blend
+  }
+  if(t<1)o.free=false
+  if(altitude<=75&&o.moved&&!fits(c.x,c.z)){c.x=o.x;c.z=o.z;o.moved=false}
+  if(y<=65){
+   sitting=o.wasSeated&&!o.moved
+   if(o.moved)sceneID=-1
+   liftOrigin=null
+  }
+ }
+ if(!sitting&&y>=52&&y<=64)eyeH=y
+ ducked=y<52;heightUI();clearAim()
+}
+$('eye').oninput=e=>setHeight(+e.target.value)
 $('bedTour').onclick=()=>{let move=willMove();bedSet(!down);if(move||sceneID===6)jump(0);notice(down?'Bed down · choose Bed for a seated view':'Bed folded · aisle open')}
 function doorsUI(){if(!targets[2]){coverOak.visible=true;$('fusesTour').setAttribute('aria-pressed',false)}$('openTour').textContent=targets.some(Boolean)?'Close fronts':'Open fronts'}
 $('openTour').onclick=()=>{targets.fill(targets.some(Boolean)?0:pi/2);doorsUI();dirty=true}
@@ -2832,7 +2925,7 @@ $('sinkTour').onclick=()=>{lidGoal=lidGoal?0:pi/2;if(!lidGoal)water(false);else 
 $('fusesTour').onclick=()=>{targets[2]=pi/2;doorsUI();coverOak.visible=!coverOak.visible;$('fusesTour').setAttribute('aria-pressed',!coverOak.visible);dirty=true}
 $('dimTour').onclick=()=>{showSize=!showSize;$('dimTour').setAttribute('aria-pressed',showSize);dirty=true}
 $('fullTour').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await host.requestFullscreen()}catch{notice('Use the browser’s full-screen control.')}};document.onfullscreenchange=()=>{$('fullTour').textContent=document.fullscreenElement?'Exit':'Expand';fitCanvas()}
-$('helpTour').onclick=()=>$('info').hidden=!$('info').hidden;$('closeInfo').onclick=()=>$('info').hidden=true
+
 function hideHint(){$('tip').style.opacity=0}
 setTimeout(hideHint,8200)
 const scaleLine=new T.Group;world.add(scaleLine)
@@ -2908,9 +3001,15 @@ function fits(x,z){
  if(down)holes.push([89,166,1,67])
  return !holes.some(([a,b,l,r])=>Math.hypot(x-clamp(x,a,b),z-clamp(z,l,r))<7)
 }
-function move3(fwd,strafe){if(sceneID===14){sceneID=-1;walkCam.y=eyeH;heightUI()}
+function move3(fwd,strafe){if(!liftOrigin){if(sceneID===14){sceneID=-1;walkCam.y=eyeH;heightUI()}
  if($('where').textContent!=='Walk')$('where').textContent='Walk';if(!$('hoverText').hidden)clearAim();if(sitting)jump(down?0:2);if(scaleRef.visible&&Math.hypot(walkCam.x-71,walkCam.z-34)<14){scaleRef.visible=false;$('scaleTour').setAttribute('aria-pressed',false)}
+ }
  let a=walkCam.yaw,dx=fwd*Math.cos(a)-strafe*Math.sin(a),dz=fwd*Math.sin(a)+strafe*Math.cos(a)
+ if(liftOrigin){
+ if(walkCam.y+groundAt(walkCam.x,walkCam.z)<80)return
+ walkCam.x=clamp(walkCam.x+dx,-132,310);walkCam.z=clamp(walkCam.z+dz,-126,192)
+ liftOrigin.free=liftOrigin.moved=true;$('where').textContent=$('placename').textContent='Walk';dirty=true;return
+ }
  let n=Math.ceil(Math.hypot(dx,dz)/.45)
  for(let j=0;j<n;j++){
  if(fits(walkCam.x+dx/n,walkCam.z))walkCam.x+=dx/n
@@ -2929,6 +3028,11 @@ function pickTour(e){
  const ray=new T.Raycaster()
  ray.setFromCamera(new T.Vector2(2*e.clientX/innerWidth-1,1-2*e.clientY/innerHeight),cam)
  const acts=new Map()
+ for(const v of ventShades){
+ const flip=[v.name+' · '+(v.shade?'Retract shade':'Close shade'),()=>ventToggle(v,'shade')]
+ acts.set(v.frame,flip);acts.set(v.blind,flip)
+ acts.set(v.housing,[v.name+' · '+(v.lid?'Close lid':'Open lid'),()=>ventToggle(v,'lid')])
+ }
  acts.set(drying,['Remove hooks and mesh',()=>$('dryDoor').click()])
  acts.set(sink.userData.drain,['Inspect grey tank',()=>jump(14),14])
  acts.set(units[1],['Inspect DELTA',()=>jump(16),16])
@@ -3042,7 +3146,7 @@ cv.addEventListener('pointermove',e=>{
  let [x,y,a,b]=pointer,dx=e.clientX-x,dy=e.clientY-y
  if(Math.hypot(dx,dy)>4)dragged=true
  if(inspect)plumb.orbit(dx,dy)
- else{walkCam.yaw=a-dx*.005/mag;walkCam.pitch=clamp(b+dy*.005/mag,-1.48,1.48)}
+ else{if(liftOrigin)liftOrigin.free=true;walkCam.yaw=a-dx*.005/mag;walkCam.pitch=clamp(b+dy*.005/mag,-1.569,1.569)}
  dirty=true
 },true)
 cv.addEventListener('pointerup',e=>{e.stopImmediatePropagation();fingers.delete(e.pointerId);if(pointer&&!dragged&&!inspect)tap3(e);pointer=null},true)
@@ -3050,7 +3154,7 @@ cv.onpointercancel=e=>{fingers.delete(e.pointerId);pointer=null}
 cv.ondblclick=e=>{if(inspect)plumb.center(e);else zoomBy(mag>1?1/mag:1.7)}
 let wheelFraction=0,lastHeightScroll=-Infinity
 host.addEventListener('wheel',e=>{
- if(!e.shiftKey||inspect||e.ctrlKey||e.metaKey||e.target.closest('#drawer,#info,#fitPanel'))return
+ if(!e.shiftKey||inspect||e.ctrlKey||e.metaKey||e.target.closest('#drawer,#info'))return
  e.preventDefault();e.stopPropagation()
  const delta=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX
  if(e.timeStamp-lastHeightScroll>250)wheelFraction=0
@@ -3068,14 +3172,14 @@ pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId))steer(e)}
 pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=()=>{jX=jY=0;$('nub').style.transform='none'}
 window.onkeydown=e=>{
  if(e.metaKey||e.ctrlKey||e.altKey||e.target===$('eye')&&e.code.startsWith('Arrow'))return;if(e.code==='Escape'){hidePanels();if(inspect)exitStudy()}if(inspect)return
- if(e.code==='Escape')$('info').hidden=true
+ 
  if(e.code==='KeyC'&&!e.repeat)$('duck').click()
  if(e.code==='KeyR')jump(0)
  if(/^(Key[WASD]|Arrow(Up|Down|Left|Right))$/.test(e.code)){e.preventDefault();keys.add(e.code)}}
 window.onkeyup=e=>keys.delete(e.code);window.onblur=()=>{keys.clear();pad.onpointerup();pointer=null}
 let prev=0
 function frame(t){
- let dt=clamp((t-prev)/1000,0,.09);prev=t
+ let dt=clamp((t-prev)/1000,0,.09);prev=t;animateFans(dt)
  let k=(a,b)=>+(keys.has('Key'+a)||keys.has('Arrow'+b))
  let f=k('W','Up')-k('S','Down')+jY,g=k('D','Right')-k('A','Left')+jX
  if(!inspect&&(f||g)){let p=28*dt/Math.max(1,Math.hypot(f,g));move3(f*p,g*p)}
@@ -3537,14 +3641,14 @@ function setBay(open){
  dirty=true
 }
 bayBtn.onclick=()=>setBay(!bayOpen)
-scenes.push(['Water bay',95,26,20,136,11,52])
+scenes.splice(18,1,['Water bay',95,26,20,136,11,52])
 function syncWater(){
  bayBtn.hidden=!bayOpen && sceneID!==18
  sink.visible=tank.visible=waterHardware.visible=false
  plumb.sync()
 }
 world.add(flow);flow.position.set(63.725,25.5,53.9);flow.scale.y=1.43
-function hidePanels(){$('fitPanel').hidden=true;$('fits').setAttribute('aria-expanded','false');$('drawer').hidden=$('info').hidden=true;$('tourViews').setAttribute('aria-expanded','false')}
+function hidePanels(){$('drawer').hidden=true;$('tourViews').setAttribute('aria-expanded','false')}
 function linkTo(id){if(location.protocol.startsWith('http'))history.replaceState(null,'','#'+id)}
 function exitStudy(){
  linkTo('walk-'+sceneID)
@@ -3576,29 +3680,10 @@ function addChoice(id,str,fn,k){
  if(k!=null){el.onpointerenter=e=>{if(!inspect&&e.pointerType==='mouse')preview(e,'Move to '+str,k)};el.onpointerleave=clearAim}
  $(id).append(el)
 }
-for(let k of [0,3,2,6,18,9])addChoice('spots',scenes[k][0],()=>{jump(k);placeDoors()},k)
+for(let k of [0,3,2,6,18,9,20,21])addChoice('spots',scenes[k][0],()=>{jump(k);placeDoors()},k)
 $('tourViews').onclick=()=>{let open=$('drawer').hidden;hidePanels();hideHint();$('drawer').hidden=!open;$('tourViews').setAttribute('aria-expanded',open)}
-$('fits').onclick=()=>{
- const show=$('fitPanel').hidden
- hidePanels();clearAim();if(!show)return
- const group=['Pump','Isolation','Closed','Rinse','Fill'].includes(inspect)?'serviceCheck':
- ['Kitchen','Rack','Drinking','Storage'].includes(inspect)?'kitchenCheck':
- inspect?'tankCheck':[2,3,4,11,12,16].includes(sceneID)?'kitchenCheck':sceneID===18?'tankCheck':'bedCheck'
- const panel=$('fitPanel')
- for(let el of panel.querySelectorAll('details'))el.open=el.id===group
- panel.querySelector('details').before($(group))
- panel.hidden=false;panel.scrollTop=0;$('fits').setAttribute('aria-expanded','true')
-}
-$('fitDone').onclick=hidePanels
-for(const btn of $('fitPanel').querySelectorAll('[data-check]'))btn.onclick=()=>{
- const key=btn.dataset.check
- if(key==='6'||key==='16')jump(+key);else study(key)
-}
-$('helpTour').onclick=()=>{let open=$('info').hidden;hidePanels();$('info').hidden=!open}
 $('plus').onclick=()=>zoomBy(1.25);$('minus').onclick=()=>zoomBy(.8);$('resetZoom').onclick=()=>zoomBy(1/mag)
-$('back').onclick=exitStudy;$('tourXray').onclick=()=>study('System')
-$('home').onclick=()=>{if(inspect)return study(inspect)
- setBay(false);targets.fill(0);doorsUI();greyAngle=pull=panPull=0;ducked=false;slideGoal=1;rearGoal=0;water(false);if(down)bedSet(false);jump(0);placeDoors()}
+$('back').onclick=exitStudy
 const initial=location.hash.slice(1)
 onresize=fitCanvas;prep();exitStudy();setBay(false);jump(0);setTimeout(hideHint,5000)
 function goLink(id){
@@ -3606,7 +3691,8 @@ function goLink(id){
  if(['Original','Flat','Pillow','Slim','Section','Deck','OverArch','Spigot','BladderFlow','Basecamp'].includes(id))return jump(18)
  if(['Camping','Privacy'].includes(id))return study('Rinse')
  if(Object.prototype.hasOwnProperty.call(names2,id))study(id)
- else if(/^walk-([0-9]|1[012468])$/.test(id))jump(+id.slice(5))
+ else if(id==='walk-19'){jump(1);setHeight(150)}
+ else if(/^walk-([0-9]|1[012468]|2[01])$/.test(id))jump(+id.slice(5))
 }
 goLink(initial);window.addEventListener('hashchange',()=>goLink(location.hash.slice(1)))
 frame(0)
