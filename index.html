@@ -120,7 +120,7 @@ body>#previewVan[hidden],#previewVan [hidden]{display:none!important}
 #previewVan button{background:#f8e7c2;color:#153431;border:0;border-radius:10px;font:14px system-ui;padding:12px}
 #previewVan small{color:#cce4de}
 </style>
-<div id="previewVan"><strong id="startNote">Transit 148 · Opening walkthrough…</strong><small>Drag to look around · Pinch to zoom · Tap to open</small><button id="retry3d" hidden>Try lightweight 3D</button><noscript>Enable JavaScript for the walk-through.</noscript></div>
+<div id="previewVan"><strong id="startNote">Transit 148 · Opening walkthrough…</strong><small>Drag to look · Scroll or use MOVE to travel · Pinch to zoom</small><button id="retry3d" hidden>Try lightweight 3D</button><noscript>Enable JavaScript for the walk-through.</noscript></div>
 <script>
 (function(){
  const preview=document.getElementById('previewVan'),note=document.getElementById('startNote'),btn=document.getElementById('retry3d')
@@ -2426,16 +2426,14 @@ body{padding:0;overflow:hidden;background:#e7e4da!important}
 #tour.study #focusPart{display:none}
 #tour #rail:not(:has(button:not([hidden]))){display:none}
 #tour #focusPart{background:#f8e7c2;color:#153431}
-</style><div id="top" class="glass bar"><span id="brand">TRANSIT / 148</span><button id="tourViews" aria-expanded="false" aria-label="Views"><small>Views</small><span id="where">Entry</span> ▾</button></div>
-<div id="presets"></div>
-<div class="glass" id="drawer" hidden><h4>WALK THROUGH</h4><div class="grid" id="spots"></div></div>
+</style><span id="where" hidden></span><div id="presets" hidden></div>
 <div id="zoomBar" class="glass"><button id="plus" aria-label="Zoom in">+</button><button id="resetZoom" aria-label="Reset zoom">1×</button><button id="minus" aria-label="Zoom out">−</button></div>
 <div id="rail" class="bar glass"><button id="focusPart" hidden></button><button id="back" hidden>← Walk</button><span id="hint" hidden>Drag to orbit</span><button id="detail" hidden></button></div>
 
 <div class="glass" id="heightbox"><button id="shortView" hidden></button><button id="tallView" hidden></button><button id="duck">Crouch</button><span id="levelName">Eye</span> <input id="eye" aria-label="Height in inches" type=range min=11 max=150 aria-orientation=vertical step=0.5 value=59> <span id="elev"></span></div>
-<div class="glass" id="tip">Drag to look · Tap to interact</div>
+<div class="glass" id="tip">Drag to look · Scroll or use MOVE</div>
 <div class="glass" id="map"><div><span>CAB</span><span>REAR</span></div><canvas id="mini" width=340 height=138></canvas><div><span id="placename">Slider</span><span>PLAN</span></div></div>
-<div id="joystick" aria-label="Drag to walk"><i>↑</i><i style="transform:rotate(90deg)">↑</i><i style="transform:rotate(180deg)">↑</i><i style="transform:rotate(270deg)">↑</i><div id="nub">MOVE</div></div>
+<div id="joystick" aria-label="Move" title="Move forward, back or sideways"><i>↑</i><i style="transform:rotate(90deg)">↑</i><i style="transform:rotate(180deg)">↑</i><i style="transform:rotate(270deg)">↑</i><div id="nub">MOVE</div></div>
 <div id="legend" class="glass" hidden></div>
 <div id="opts" class="bar glass"><button id="capBtn" hidden>Open fill cap</button><button id="trayTest" hidden>Try towel tray</button><button id="basketTest" hidden>Lift out caddy</button><button id="slideEntry">Close slider</button><button id="rearEntry">Open rear</button><button id="dryDoor">Dry gear</button><button id="tapTour" style="display:none">Open tap</button><button id="jugTour">Remove guard</button><button id="dishLoad">Stack plates</button><button id="dimTour">Sizes</button><button id="scaleTour">5′8″ person</button><button id="bedTour">Lower bed</button><button id="openTour">Open fronts</button><button id="sinkTour">Lift lid</button><button id="fusesTour">Fuses</button><button id="cabFabric">Close cab curtain</button><button id="fullTour">Expand</button></div>
 `
@@ -2443,7 +2441,7 @@ document.body.style.overflow='hidden'
 startOak();side=0;phase=3;$('oakReserve').checked=false;$('oakLid').checked=false;$('oakTilt').value=0;refreshWall()
 host.prepend(cv);cv.id='world';cv.tabIndex=0
 cv.onpointerdown=cv.onpointermove=cv.onpointerup=cv.onpointercancel=cv.onwheel=null
-const cam=new T.PerspectiveCamera(70,1,.18,580),world=new T.Group();scene.add(world)
+const cam=new T.PerspectiveCamera(70,1,.18,1100),world=new T.Group();scene.add(world)
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
 const fillLight=new T.DirectionalLight(0xfff7e4,1.08);fillLight.position.set(42,40,-170);scene.add(fillLight)
 scene.children.find(g=>g.isHemisphereLight).intensity=1.68
@@ -2460,16 +2458,60 @@ for(let x of [39,66,91,133,155,166])paint(x,34,68.51,.09,47,.06,0xbab8ae)
 function discWalk(x,z,y,r,h,c){
  let mesh=new T.Mesh(cylinderTour(r,r,h,54),new T.MeshStandardMaterial({color:c}));mesh.position.set(x,y,z);world.add(mesh);return mesh
 }
-// Flatline rack study, inches from cab datum. Bare bars only.
-for(const z of [4.5,63.5]){
- paint(106.5,z,71,123,1,3,iron)
- for(let x of [47.25,54.75,60.75,100.25,121]){
- paint(x,z,72.6,2.3,1.4,.3,0x83979a)
+// B/D carrier stations. The scan fixes a local distance only.
+// Rear fan attribution remains an assumption. Other stations follow the old roof sketch.
+const rackStations=[
+ ['A',47.25],['C',54.75],['B',60.75],['E',100.25],['D',141-15]
+].map(([id,x])=>({id,x,group:new T.Group()}))
+for(const z of [4.5,63.5])paint(106.5,z,71,123,1,3,iron)
+{
+ const arm=new T.Group()
+ const rubber=0x19212c,black=0x0c141c,metal=0xb9c4ce,cap=0x37424e
+ const block=(z,y,w,d,h,c)=>box(arm,0,z,y,w,d,h,c,false)
+ function pin(z,y,len,r,col){
+  const m=new T.Mesh(cylinderTour(r,r,len,12),new T.MeshStandardMaterial({color:col}))
+  m.rotation.z=pi/2;m.position.set(0,y,z);arm.add(m)
  }
-}
-for(let x of [47.25,54.75,60.75,100.25,121]){
- paint(x,34,71.7,2,58,1.5,iron)
- paint(x,34,72.47,.26,57,.05,0x809698)
+ function tube(points,r,c){
+  const curve=new T.CatmullRomCurve3(points.map(a=>new T.Vector3(...a)))
+  arm.add(new T.Mesh(new T.TubeGeometry(curve,compact?16:30,r,compact?6:10,false),new T.MeshStandardMaterial({color:c})))
+ }
+ for(const z of [8,26])block(z,.51,2.9,3.6,1.02,black)
+ block(16.7,1.44,2.7,30.7,.88,black)
+ block(16.7,1.94,2.25,30.5,.18,cap)
+ block(16.7,3.52,3.12,26.5,2.95,metal)
+ block(16.7,5,2.75,25.8,.14,0x7a8792)
+ for(const z of [2.15,31.1]){
+  slab(arm,0,z,3.54,3.28,3,2.99,.5,rubber)
+  pin(z,3.55,3.42,.43,black);pin(z,3.55,3.52,.23,metal)
+ }
+ for(const z of [5.1,10.2,25.5,28.1])pin(z,3.62,3.2,.19,cap)
+ block(33.15,3.8,2.1,4.5,1.15,black)
+ block(34.8,3.8,2.5,1,1.4,cap)
+ for(const sign of [-1,1]){
+  const z=sign<0?8.6:26.5
+  slab(arm,0,z,5.42,4.45,5.9,.86,.66,black)
+  slab(arm,0,z,6.02,4.18,4.58,.68,.88,cap)
+  for(const j of [-1,0,1])block(z+j*.84,6.37,3.48,.19,.09,rubber)
+  const path=(a,b,h)=>[a,h,z+sign*b]
+  tube([path(-1.43,1,5.6),path(-1.43,3.2,6.1),path(-1.43,6,10.8),path(-1.38,7,13.35),path(0,7.43,14.05),path(1.38,7,13.35),path(1.43,6,10.8),path(1.43,3.2,6.1),path(1.43,1,5.6)],.43,black)
+  for(let j of [-1,1])tube([path(j*1.43,2,5.9),path(j*1.43,3.45,6.55),path(j*1.43,5.92,10.65)],.79,rubber)
+  const pad=block(z+sign*4.77,8.65,3.15,1.48,5.12,rubber)
+  pad.rotation.x=sign*.515
+ }
+ for(const {id,x,group} of rackStations){
+  world.add(group);group.position.x=x
+  group.name='Crossmember '+id
+  const color=id==='D'?0x46b8ad:0xf0ad54
+  for(const z of [4.5,63.5])box(group,0,z,72.6,2.3,1.4,.3,color,false)
+  box(group,0,34,71.7,2,58,1.5,iron,false)
+  box(group,0,34,72.47,.26,57,.05,0x809698,false)
+  if(id==='B'||id==='D')for(const side of [-1,1]){
+   const a=arm.clone();a.position.set(0,72.5,34);a.rotation.y=side<0?pi:0
+   a.name=(side<0?'Passenger':'Driver')+' Hullavator '+id
+   group.add(a)
+  }
+ }
 }
 const ventShades=[]
 for(let x of [81,141]){
@@ -2594,28 +2636,39 @@ function placeDoors(){
 }
 function toggleSlide(){
  
- if(walkCam.x>32&&walkCam.x<149&&walkCam.z>-13&&walkCam.z<4)return notice('Step clear of the sliding door')
  slideGoal=1-slideGoal;placeDoors();dirty=true
 }
 function changeRear(n){
- if(walkCam.x>164&&walkCam.x<212&&walkCam.z>-6&&walkCam.z<74)return notice('Step clear of the rear door swing')
  rearGoal=n;placeDoors();dirty=true
 }
 $('slideEntry').onclick=toggleSlide
 $('rearEntry').onclick=()=>changeRear(rearGoal===2?0:2)
 placeDoors()
 paint(170.45,34,64,2.8,68,3,0x667577);paint(171,34,66.8,1.8,68,3.7,wallTone)
-for(let s of [-1,1]){
- paint(19.5,34+34*s,13,42,2,30,0x626e71)
- paint(20,34+34*s,42,38,1,28,0xadcbd7)
- paint(19,34+s*32,29,39,2,.9,iron)
- paint(19,34+s*33,60,38,3,8,wallTone)
-}
+// Hinged cab doors, separate from the fixed pillars and roof cap.
+const cabDoors=[-1,1].map(dir=>{
+ const door=new T.Group();world.add(door);door.position.set(1,0,34+dir*35)
+ const part=(x,z,y,w,d,h,col)=>box(door,x,z*dir,y,w,d,h,col,false)
+ part(18,0,13.5,36,2.2,32,shellPaint)
+ part(18,-1.25,13.5,34,.6,28,0x626e71)
+ part(20,-2,23,17,1.4,2,iron)
+ part(18,0,42.5,35,.65,26,0x7d9fac)
+ for(const x of [.7,35.3])part(x,0,42.5,1.4,1.65,27,iron)
+ part(18,0,56.8,36,2.1,3,shellPaint)
+ part(18,.55,29,36,1.55,1.2,iron)
+ part(18,1.1,4,36,.55,7,iron)
+ part(30,1.4,24,6,1,1.5,iron)
+ part(5,3,32,3,6,1.4,iron);part(5,6.6,36,3,3,10,iron)
+ part(6.55,6.6,36,.15,2.6,9,0x92acb2)
+ paint(0,34+dir*35,28,2,2,61,shellPaint)
+ paint(19,34+dir*34,-2.8,38,6,1,iron)
+ return {door,dir,open:false,title:dir<0?'passenger':'driver'}
+})
 paint(17,34,60,42,67,3,wallTone);paint(34,34,64,8,66,9,0xc9c1b2);paint(0,34,43,1,68,30,0xc1deea)
 paint(5,34,23,14,64,12,0x454f55);paint(15,34,14,5,13,18,iron);paint(18,34,-.8,42,68,1,iron)
-let passengerSeat
+let driverSeat,passengerSeat
 for(let [z,a] of [[56,pi],[13,-.25]]){
- chair(26,z,a,19.3,false);if(z===13)passengerSeat=dinner.children.at(-1);world.add(dinner.children.at(-1))}
+ chair(26,z,a,19.3,false);if(z===13)passengerSeat=dinner.children.at(-1);else driverSeat=dinner.children.at(-1);world.add(dinner.children.at(-1))}
 paint(106,67.88,31,137,.42,62,natural);paint(131,0,31,82,.6,62,natural)
 paint(63.6,0,64,51.4,1.32,2,wallTone)
 // Exterior reference shell and parking pad
@@ -2627,8 +2680,8 @@ for(let j=-8;j<=8;j++){
 for(let z of [-39,107])paint(68,z,-20.94,219,3,.05,0xf4f1de)
 paint(82,34,-2.25,179,69,1.2,iron);paint(172,34,-3.9,7,72,3,iron)
 paint(63,0,-2.4,51,5,.7,iron)
-paint(132,-1.45,31,84,2,66,shellPaint);paint(103,69.5,31,142,2,66,shellPaint)
-paint(21,-1.3,14,35,1,33,shellPaint);paint(21,69.2,14,35,1,33,shellPaint)
+paint(132,-1.45,31,84,2,66,shellPaint);paint(106,69.5,31,136,2,66,shellPaint)
+
 // Cab shell ends at the same estimated station as the headliner, x=38.
 paint(19.7,34,62,36.4,72,6,shellPaint)
 paint(105,34,69.45,138,57,1,shellPaint)
@@ -2636,7 +2689,7 @@ for(let dir of [-1,1]){
  const z=34+dir*36
  paint(105,z,64.2,138,2,3.6,shellPaint)
  paint(105,34+dir*32.3,67.3,138,1.2,8.4,shellPaint).rotation.x=-dir*1.09
- paint(130,z,4,81,1.1,7,iron);paint(20,z,4,36,1.1,7,iron)
+ paint(130,z,4,81,1.1,7,iron)
  paint(88.9,z,31,1.6,1,64,iron);paint(38,z,31,1.6,1,64,iron)
  paint(172.8,34+dir*35,29,2,3,66,shellPaint)
  paint(174,34+dir*35,23,.9,2.2,20,0xa43226)
@@ -2647,10 +2700,52 @@ for(let dir of [-1,1]){
   }
  }
 }
-paint(-18,34,9,37,71,25,shellPaint);paint(-35,34,-1,6,72,8,iron)
-paint(-38,34,10,1,46,14,iron)
-for(let z of [6,62])paint(-37, z,14,1,11,6,0xf9f0d9)
-paint(-.85,34,41,2,67,39,0x74919b)
+// Exterior silhouette study in the longitudinal plane, inches.
+function bodyProfile(points,z,width,color){
+ const outline=new T.Shape(points.map(([x,h])=>new T.Vector2(x,h)))
+ const m=new T.Mesh(extrudeTour(outline,{depth:width,bevelEnabled:false}),new T.MeshStandardMaterial({color}))
+ m.position.z=z;world.add(m)
+}
+bodyProfile([[-37,-4],[-37,12],[-32,18],[-19,24],[-3,31],[1,31],[1,-4]],-1.5,71,shellPaint)
+bodyProfile([[-20,24],[-2,58],[3,61],[3,24]],1,66,0x536871)
+bodyProfile([[-6,52],[0,60],[10,65],[31,65],[39,69],[42,69],[42,59],[0,58]],-1,70,shellPaint)
+paint(-35,34,-1,6,72,8,iron)
+paint(-37.7,34,9,1.6,46,13,iron)
+for(const dir of [-1,1]){
+ const z=34+dir*34.5
+ bodyProfile([[-19,25],[-2,57],[1,57],[1,26]],z-.6,1.2,shellPaint)
+ bodyProfile([[-15,29],[-1,53],[0,53],[0,29]],z+dir*.72-.1,.2,0x7d9fac)
+ beamD(world,[-18,z,26],[-2,z,57],1.05,iron)
+ bodyProfile([[-37.5,9],[-37,14],[-27,20],[-23,19],[-29,11]],z-dir*9-(dir<0?10:0),10,0xd5dee0)
+ paint(-37.55,34+dir*28,12,1,9,5,0xfff6d9)
+ paint(-37.65,34+dir*31,9,.9,3,1.5,0xe29d49)
+}
+paint(68,34,-7,197,61,8,iron)
+for(const dir of [-1,1]){
+ const z=34+dir*35
+ paint(56,z,-5,114,2,6,iron)
+ paint(158,z,-5,26,2,6,iron)
+ paint(36,z,61,4,2.4,9,shellPaint)
+ paint(106,z,66,137,2,2,shellPaint)
+ beamD(world,[-29,z,17],[-3,z,27],.28,0x56676c)
+ for(let i=0;i<=16;i++){
+  let a=i*pi/16
+  const m=paint(-19+15*Math.cos(a),z,-7+15*Math.sin(a),3.2,2.3,1.8,iron)
+  m.rotation.z=a+pi/2
+ }
+}
+for(let i=-3;i<=3;i++)paint(-38.55,34,9+i*1.7,.2,44,.35,0x546467)
+for(const dir of [-1,1]){
+ const z=34+dir*29.5
+ for(const [a,b] of [[1,16],[22,45.5],[51.5,56.5],[63,85],[91,105.5],[112,119]])
+  paint(45+(a+b)/2,z+dir*.51,71.3,b-a,.08,.58,0x0f1c21)
+ for(const x of [48,84,126,164])paint(x,z,70,2.75,2,.75,iron)
+ for(const {x,id,group} of rackStations){
+  const bolt=box(group,0,z+dir*.62,71.3,1,.25,1,id==='D'?0x46b8ad:0xf0ad54,false)
+  bolt.rotation.z=pi/4
+ }
+}
+
 for(let z of [-185,212]){
  paint(70,z,-9,800,3,24,0x789796)
  for(let i=-5;i<7;i++)paint(60*i,z,3,55,8,4,0x657f68)
@@ -2717,7 +2812,7 @@ beamD(world,[38.5,2,58.7],[38.5,66,58.7],.19,iron)
 for(let j=0;j<80;j++)box(cabFabric,38.41+.09*Math.cos(j*1.9),2.4+j*.8,30.1,.17,.83,56.7,j%3?0x70918c:0x789c96,false)
 cabFabric.visible=false
 $('cabFabric').onclick=()=>{cabFabric.visible=!cabFabric.visible;$('cabFabric').textContent=cabFabric.visible?'Open cab curtain':'Close cab curtain';dirty=true}
-$('scaleTour').onclick=()=>{scaleRef.visible=!scaleRef.visible;if(scaleRef.visible&&Math.hypot(walkCam.x-71,walkCam.z-34)<20)jump(0);$('scaleTour').setAttribute('aria-pressed',scaleRef.visible);dirty=true}
+$('scaleTour').onclick=()=>{scaleRef.visible=!scaleRef.visible;$('scaleTour').setAttribute('aria-pressed',scaleRef.visible);dirty=true}
 
 const walkCam={x:0,z:0,y:59,yaw:0,pitch:0}
 let tallView=false,ducked=false,duckH=34,eyeH=59,sitting=false,down=false,showSize=false,dirty=true,sceneID=0
@@ -2749,7 +2844,6 @@ water(false)
 function toggleRocker(){powered=!powered;water(openTap);notice(powered?(openTap?'Tap open · pump running':'Ready · open the faucet to start flow'):'Power isolated · residual line pressure may remain')}
 $('tapTour').onclick=()=>{if(lidGoal&&tapHead.rotation.x===0){water(!openTap);notice(!powered?'Flip the rocker above the drawers first':openTap?'Pressure drops · pump starts':'Pressure restored · pump stops')}else notice('Lift the lid first')}
 function slideOut(isPan){
- if(!(isPan?panPull:pull)&&walkCam.x>49&&walkCam.x<93&&walkCam.z>12&&!sitting)walkCam.z=12
  if(isPan){panPull=panPull?0:-21;pull=0}else{pull=pull?0:-21;panPull=0}
  dirty=true
 }
@@ -2768,7 +2862,11 @@ function fitCanvas(){
  let w=host.clientWidth,h=host.clientHeight;const density=renderer.lite?Math.min(1,530/Math.max(w,h)):Math.min(devicePixelRatio,matchMedia('(pointer: coarse)').matches?1:1.45,1800/Math.max(w,h))
  if(renderer.getPixelRatio()!==density)renderer.setPixelRatio(density)
  if(cv.width!==Math.floor(w*density)||cv.height!==Math.floor(h*density))renderer.setSize(w,h,false)
- cam.aspect=w/h;cam.fov=clamp(2*Math.atan(Math.tan(50*pi/180)/cam.aspect)*180/pi,64,98)/mag;cam.updateProjectionMatrix();dirty=true
+ cam.aspect=w/h
+ // Scale the focal length so even a wide portrait view stays below 180 degrees.
+ const baseFov=clamp(2*Math.atan(Math.tan(50*pi/180)/cam.aspect)*180/pi,64,98)
+ cam.fov=2*Math.atan(Math.tan(baseFov*pi/360)/mag)*180/pi
+ cam.updateProjectionMatrix();dirty=true
 }
 function notice(t){$('legend').textContent=t;$('legend').hidden=false;clearTimeout(notice.timer);notice.timer=setTimeout(()=>$('legend').hidden=true,3700)}
 function bedSet(v){
@@ -2785,7 +2883,11 @@ function prep(){
  coverOak.visible=$('fusesTour').getAttribute('aria-pressed')!=='true'
  dirty=true;fitCanvas()
 }
-let liftOrigin=null
+let travelYaw=null
+scenes[22]=['Full van',67,-154,60,67,30,34]
+scenes[23]=['Passenger rail',106,-40,95,106,72,5]
+scenes[24]=['Driver rail',106,108,95,106,72,63]
+scenes[25]=['Driver seat',24,56,49,0,42,50]
 scenes[20]=['Front fan',81,34,48,81,67,34]
 scenes[21]=['Rear fan',141,34,48,141,67,34]
 function groundAt(x,z){return -21*clamp(Math.max(-z/13,(x-171)/13,(z-68)/13,-x/13),0,1)}
@@ -2797,15 +2899,14 @@ function fanButton(title,fn){
 }
 fanButton('Hide fan controls',()=>{fanPanel.hidden=true}).style.gridColumn='1 / -1'
 for(const [i,v] of ventShades.entries()){
- v.view=fanButton(v.name+' ↑',()=>jump(20+i))
- v.view.title='Look up at '+v.name.toLowerCase()+' fan'
+ const label=document.createElement('span');label.textContent=v.name;label.style.cssText='align-self:center;padding:0 9px;color:white;font-size:13px';fanPanel.append(label)
  v.buttons={}
  for(const key of ['lid','shade'])v.buttons[key]=fanButton('',()=>ventToggle(v,key))
 }
 function ventUI(){
 
  for(const [i,v] of ventShades.entries()){
- v.view.classList.toggle('active',sceneID===20+i)
+
  for(const key of ['lid','shade']){
  const title=(key==='shade'?v.shade:!v.lid)?'Open ':'Close '
  v.buttons[key].textContent=title+key
@@ -2827,7 +2928,7 @@ function animateFans(dt){
  }
  }}
 function jump(k){
- liftOrigin=null;fanPanel.hidden=k<20
+ travelYaw=null;fanPanel.hidden=k!==20&&k!==21
 
  if(k!==16)chaseLid.visible=true;focusPart(null)
  if(inspect)exitStudy()
@@ -2857,10 +2958,15 @@ function jump(k){
 
  if(k===6&&!down)bedSet(true)
  if(down&&(k===5||k===1))bedSet(false)
- $('legend').hidden=true;sceneID=k;$('opts').scrollLeft=0;sitting=[3,4,6].includes(k)
+ $('legend').hidden=true;sceneID=k;$('opts').scrollLeft=0;sitting=[3,4,6,25].includes(k)
  let [name,x,z,y,X,Y,Z]=scenes[k];if([7,11,13,15,18].includes(k))ducked=true;if(k===2||k===4||k===7){scaleRef.visible=false;$('scaleTour').setAttribute('aria-pressed',false)}if(sitting)ducked=false;y=k===18?20:k===17?32:k===13?21:k===16?30:k===14?11:k===15?22:sitting?y-(tallView?0:2):ducked?duckH:eyeH
- Object.assign(walkCam,{x,z,y,yaw:Math.atan2(Z-z,X-x),pitch:Math.atan2(Y-y-groundAt(x,z),Math.hypot(X-x,Z-z))})
+ // Apply the exterior ground offset once at a preset. Navigation uses a single floor datum.
+ if(k>=22&&k<=24)y=scenes[k][3]
+ y+=groundAt(x,z)
+ Object.assign(walkCam,{x,z,y,yaw:Math.atan2(Z-z,X-x),pitch:Math.atan2(Y-y,Math.hypot(X-x,Z-z))})
  if(k===20||k===21)Object.assign(walkCam,{y:48,yaw:0,pitch:1.569})
+ if(k===22)zoomBy(Math.min(1,1.27*cam.aspect))
+ if(k===23||k===24)zoomBy(Math.min(.59,.62*cam.aspect))
  ventUI()
  $('placename').textContent=name;heightUI()
  Array.from($('presets').children).forEach((el,i)=>el.classList.toggle('active',el.textContent===name))
@@ -2873,7 +2979,7 @@ function heightUI(){
  $('tallView').setAttribute('aria-pressed',tallView)
  $('duck').textContent=ducked||sitting?'Stand':'Crouch'
  $('duck').setAttribute('aria-pressed',ducked)
- $('levelName').textContent='Height';$('eye').value=walkCam.y;$('eye').setAttribute('aria-valuetext', walkCam.y+' inches');$('elev').textContent=walkCam.y+'″';dirty=true
+ $('levelName').textContent='Height';$('eye').min=sceneID===14?-10:11;$('eye').value=walkCam.y;$('eye').setAttribute('aria-valuetext', walkCam.y+' inches');$('elev').textContent=walkCam.y+'″';dirty=true
 }
 function selectHeight(tall){
  tallView=tall;eyeH=tall?63:59;duckH=tall?36:34
@@ -2883,42 +2989,17 @@ function selectHeight(tall){
 $('shortView').onclick=()=>selectHeight(false)
 $('tallView').onclick=()=>selectHeight(true)
 $('duck').onclick=()=>{
- if(liftOrigin){setHeight(duckH);return}
- if(sitting){jump(down?0:2);return}
- ducked=!ducked;walkCam.y=ducked?duckH:eyeH
- if([2,7,11,12,18].includes(sceneID)){let [,,z,,X,Y,Z]=scenes[sceneID];walkCam.pitch=Math.atan2(Y-walkCam.y,Math.hypot(X-walkCam.x,Z-walkCam.z))}
- heightUI()
+ if(sitting)sitting=false
+ setHeight(ducked?eyeH:duckH)
 }
+// Height never re-aims the camera or relocates it to a previous floor position.
 function setHeight(y){
- const c=walkCam
- if(y>65&&!liftOrigin){
-  liftOrigin={...c,wasSeated:sitting}
-  sitting=false
- }
- c.y=y
- if(liftOrigin){
-  const o=liftOrigin
-  const altitude=y+groundAt(c.x,c.z)
-  const t=clamp((altitude-65)/22,0,1),blend=t*t*(3-2*t)
-  if(!o.free||t<1){
-   const dx=111-c.x,dz=34-c.z
-   const turn=Math.atan2(dz,dx)-o.yaw
-   c.yaw=o.yaw+Math.atan2(Math.sin(turn),Math.cos(turn))*blend
-   c.pitch=o.pitch+(-Math.atan2(Math.max(8,altitude-72),Math.max(1,Math.hypot(dx,dz)))-o.pitch)*blend
-  }
-  if(t<1)o.free=false
-  if(altitude<=75&&o.moved&&!fits(c.x,c.z)){c.x=o.x;c.z=o.z;o.moved=false}
-  if(y<=65){
-   sitting=o.wasSeated&&!o.moved
-   if(o.moved)sceneID=-1
-   liftOrigin=null
-  }
- }
+ walkCam.y=y
  if(!sitting&&y>=52&&y<=64)eyeH=y
  ducked=y<52;heightUI();clearAim()
 }
 $('eye').oninput=e=>setHeight(+e.target.value)
-$('bedTour').onclick=()=>{let move=willMove();bedSet(!down);if(move||sceneID===6)jump(0);notice(down?'Bed down · choose Bed for a seated view':'Bed folded · aisle open')}
+$('bedTour').onclick=()=>{bedSet(!down);notice(down?'Bed down':'Bed folded · aisle open')}
 function doorsUI(){if(!targets[2]){coverOak.visible=true;$('fusesTour').setAttribute('aria-pressed',false)}$('openTour').textContent=targets.some(Boolean)?'Close fronts':'Open fronts'}
 $('openTour').onclick=()=>{targets.fill(targets.some(Boolean)?0:pi/2);doorsUI();dirty=true}
 $('sinkTour').onclick=()=>{lidGoal=lidGoal?0:pi/2;if(!lidGoal)water(false);else notice('Turn the faucet to start water');$('sinkTour').textContent=lidGoal?'Close lid':'Lift lid';dirty=true}
@@ -2957,7 +3038,7 @@ function preview(e,label,k){
  if(k!=null){
  const [,a,b]=scenes[k],p=new T.Vector3(a,[3,4,6].includes(k)?(k===6?31:21):2,b).project(cam)
  if(Math.abs(p.x)<.9&&Math.abs(p.y)<.75&&Math.abs(p.z)<1){x=(1+p.x)*innerWidth/2;y=(1-p.y)*innerHeight/2}
- else if(e.target!==cv){let r=$('mini').getBoundingClientRect();x=r.x+(wideMap()?33+.42*a:a)*r.width/170;y=r.y+(wideMap()?28.5+.42*b:b)*r.height/69}
+ else if(e.target!==cv){let r=$('mini').getBoundingClientRect();x=r.x+(wideMap()?61+.18*a:a)*r.width/170;y=r.y+(wideMap()?30+.18*b:b)*r.height/69}
  }
  $('aim').hidden=k==null;Object.assign($('aim').style,{left:x+'px',top:y+'px'})
  $('hoverText').textContent=label;$('hoverText').hidden=false
@@ -2968,7 +3049,7 @@ function wideMap(){return dest>=8||groundAt(walkCam.x,walkCam.z)<0}
 function mapDraw(){
  if(innerWidth<=960)return
  const ctx=$('mini').getContext('2d');ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,170,69)
- if(wideMap()){ctx.translate(66,57);ctx.scale(.42,.42)}
+ if(wideMap()){ctx.translate(61,30);ctx.scale(.18,.18)}
  const b=(x,z,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,z,w,h)}
  b(1,1,168,67,'#46645e');b(38,2,51,3,'#f4d59d')
  for(let z of [5,46])b(16,z,18,17,'#8eaaa1')
@@ -2981,46 +3062,26 @@ function mapDraw(){
  if(dest!=null){let [,a,b]=scenes[dest];ctx.beginPath();ctx.arc(a,b,5,0,7);ctx.strokeStyle='#ffce67';ctx.lineWidth=2.5;ctx.stroke()}
 }
 let moving=false
-function fits(x,z){
- if(z < -126||z>192||x < -132||x>310)return false
- if(z<=-13||z>=79||x<=-48||x>=213)return true
- if(x>=165){
-  if(x<=171&&(z<24||z>44))return false
-  if(x>179&&(z<=-7||z>=75))return true
-  if(x>179&&rearAmt===0)return true
-  if(x>179&&rearAmt===1&&z>9)return true
-  return !down&&((rearAmt===2&&z>=10&&z<=58)||(rearAmt===1&&z>=10&&z<=27))||x>179&&rearAmt===2&&z>=10&&z<=58
- }
- if(z<8)return x>=46&&x<=81&&(z>=4||slideAmt===1)
- if(x>161&&x<165)return !down&&z>=24&&z<=44
-
- if(z<8||z>59||x<17||x>161)return false
- let holes=[[13,38,0,23],[13,38,45,68],[39,54.67,37.68,65],[55.8,85.8,41.5,65],[86,109,46,65],[90,164,0,18],[90,169,47.5,68]]
- if(greyAngle||greyHinge.rotation.y)holes.push([56,58,27,42])
- if(panPull||lower.position.z<0||pull||dish.position.z<0)holes.push([71,86,20,42])
- if(down)holes.push([89,166,1,67])
- return !holes.some(([a,b,l,r])=>Math.hypot(x-clamp(x,a,b),z-clamp(z,l,r))<7)
-}
-function move3(fwd,strafe){if(!liftOrigin){if(sceneID===14){sceneID=-1;walkCam.y=eyeH;heightUI()}
- if($('where').textContent!=='Walk')$('where').textContent='Walk';if(!$('hoverText').hidden)clearAim();if(sitting)jump(down?0:2);if(scaleRef.visible&&Math.hypot(walkCam.x-71,walkCam.z-34)<14){scaleRef.visible=false;$('scaleTour').setAttribute('aria-pressed',false)}
- }
- let a=walkCam.yaw,dx=fwd*Math.cos(a)-strafe*Math.sin(a),dz=fwd*Math.sin(a)+strafe*Math.cos(a)
- if(liftOrigin){
- if(walkCam.y+groundAt(walkCam.x,walkCam.z)<80)return
- walkCam.x=clamp(walkCam.x+dx,-132,310);walkCam.z=clamp(walkCam.z+dz,-126,192)
- liftOrigin.free=liftOrigin.moved=true;$('where').textContent=$('placename').textContent='Walk';dirty=true;return
- }
- let n=Math.ceil(Math.hypot(dx,dz)/.45)
- for(let j=0;j<n;j++){
- if(fits(walkCam.x+dx/n,walkCam.z))walkCam.x+=dx/n
- if(fits(walkCam.x,walkCam.z+dz/n))walkCam.z+=dz/n}
- if($('placename').textContent!=='Walk')$('placename').textContent='Walk';for(let b of $('presets').children)b.classList.remove('active')
+function move3(fwd,strafe){
+ const c=walkCam
+ // Match forward to the nearest van axis, locking it for the gesture.
+ if(travelYaw===null)travelYaw=Math.round(c.yaw/(pi/2))*(pi/2)
+ if(Math.abs(fwd)>=Math.abs(strafe))strafe=0;else fwd=0
+ const u=Math.round(Math.cos(travelYaw)),v=Math.round(Math.sin(travelYaw))
+ const dx=fwd*u-strafe*v,dz=fwd*v+strafe*u
+ if(sitting){sitting=false;sceneID=-1;heightUI()}
+ if(!$('hoverText').hidden)clearAim()
+ if(scaleRef.visible&&Math.hypot(c.x-71,c.z-34)<14){scaleRef.visible=false;$('scaleTour').setAttribute('aria-pressed',false)}
+ // A single free camera throughout the model. Only the outer lot is bounded.
+ c.x=clamp(c.x+dx,-190,345)
+ c.z=clamp(c.z+dz,-174,202)
+ if($('where').textContent!=='Walk')$('where').textContent=$('placename').textContent='Walk'
+ for(const b of $('presets').children)b.classList.remove('active')
  dirty=true;hideHint()
 }
-function willMove(){return walkCam.x>78&&walkCam.x<172&&walkCam.z>0&&walkCam.z<68||sceneID===6}
 for(const id of ['bedTour','duck']){
  $(id).onpointerenter=e=>{if(e.pointerType!=='mouse')return
- const k=id==='bedTour'?(willMove()?0:null):(sitting?(down?0:2):null)
+ const k=id==='bedTour'?null:(sitting?(down?0:2):null)
  if(k!=null)preview(e,'Move to '+scenes[k][0],k)}
  $(id).onpointerleave=clearAim;$(id).addEventListener('click',clearAim)
 }
@@ -3028,25 +3089,20 @@ function pickTour(e){
  const ray=new T.Raycaster()
  ray.setFromCamera(new T.Vector2(2*e.clientX/innerWidth-1,1-2*e.clientY/innerHeight),cam)
  const acts=new Map()
+ for(const {id,group} of rackStations){
+ const caption=id==='D'?'D · ≈15″ from fan · rear assumed':id+' · estimated from earlier layout'
+ acts.set(group,[caption,()=>{fanPanel.hidden=true;notice(caption)}])
+ }
  for(const v of ventShades){
  const flip=[v.name+' · '+(v.shade?'Retract shade':'Close shade'),()=>ventToggle(v,'shade')]
  acts.set(v.frame,flip);acts.set(v.blind,flip)
  acts.set(v.housing,[v.name+' · '+(v.lid?'Close lid':'Open lid'),()=>ventToggle(v,'lid')])
  }
  acts.set(drying,['Remove hooks and mesh',()=>$('dryDoor').click()])
- acts.set(sink.userData.drain,['Inspect grey tank',()=>jump(14),14])
- acts.set(units[1],['Inspect DELTA',()=>jump(16),16])
  for(const obj of [chaseBase,chaseLid])acts.set(obj,[chaseLid.visible?'Remove wire cover':'Replace wire cover',wireCover,null,()=>chaseLid.visible?null:'Power'])
  for(const obj of [cabFabric,gathered])acts.set(obj,[cabFabric.visible?'Open curtain':'Close curtain',()=>$('cabFabric').click()])
- acts.set(plumb.jug,['Inspect drinking jug',()=>study('Drinking')])
- acts.set(plumb.packed,['Rear rinse',()=>study('Rinse')])
- acts.set(plumb.bar,['Rear fill',()=>study('Fill')])
- acts.set(plumb.shade,['Rear ports',()=>study('Closed')])
- acts.set(plumb.pump,['Pump detail',()=>study('Pump')])
- acts.set(plumb.bodyPanel,['Inspect galley',()=>study('Kitchen')])
  acts.set(towelTest,['Remove towel tray',()=>$('trayTest').click()])
  acts.set(sink.userData.caddy,['Lift out caddy',()=>$('basketTest').click()])
- acts.set(sink.userData.pump,['Inspect pump',()=>jump(15),15])
  acts.set(sink.userData.master,[powered?'Switch pump off':'Switch pump on',toggleRocker])
  acts.set(sink.userData.kick,['Remove pump guard',()=>$('jugTour').click()])
  acts.set(sink.userData.dumpEnd,['Manual dump valve',()=>notice('Capped outlet · approved dump points only')])
@@ -3059,23 +3115,23 @@ function pickTour(e){
  for(const part of [plumb.fair,plumb.tank,plumb.cradle,plumb.chase,plumb.loom]){
  if(part===plumb.fair||bayOpen)acts.set(part,[bayOpen?'Close water bay':'Open water bay',()=>setBay(!bayOpen)])
  }
- acts.set(plumb.fillCap,['See rear fill',()=>study('Fill')])
- acts.set(plumb.panelRear,['See rinse setup',()=>study('Rinse')])
  acts.set(sliderLeaf,[$('slideEntry').textContent,toggleSlide])
  acts.set(leaves[0],[rearGoal?'Close rear doors':'Open passenger rear door',()=>changeRear(rearGoal?0:1),null,()=>rearGoal?'Closed':null])
  acts.set(leaves[1],[rearGoal===2?'Close driver rear door':'Open rear doors',()=>changeRear(rearGoal===2?1:2),null,()=>rearGoal===2?'Closed':null])
 
  oakDoors.forEach(({hinge},i)=>acts.set(hinge,[targets[i]?'Close cabinet':'Open cabinet',()=>{targets[i]=targets[i]?0:pi/2;doorsUI()}]))
- for(let obj of [...beds,nap])acts.set(obj,[willMove()?$('bedTour').textContent+' · move to Slider':$('bedTour').textContent,()=>$('bedTour').click(),willMove()?0:null,()=>down?'6':null])
+ for(let obj of [...beds,nap])acts.set(obj,[$('bedTour').textContent,()=>$('bedTour').click(),null,()=>down?'6':null])
  acts.set(coverOak,[coverOak.visible?'Remove fuse cover':'Replace fuse cover',()=>$('fusesTour').click()])
  if(!coverOak.visible)for(let piece of fuseOak.children.slice(0,7))acts.set(piece,['Replace fuse cover',()=>$('fusesTour').click()])
  acts.set(board,[lidGoal?'Close sink':'Open sink',()=>$('sinkTour').click()])
- acts.set(passengerSeat,['Sit in swivel chair',()=>jump(3),3])
- acts.set(units[0],['View from cooler',()=>jump(4),4])
+ for(const cab of cabDoors){
+  acts.set(cab.door,[(cab.open?'Close ':'Open ')+cab.title+' door',()=>{
+   cab.open=!cab.open;dirty=true
+  }])
+ }
  acts.set(dish,[pull?'Close dish drawer':'Pull out dish drawer',()=>slideOut(false),null,()=>pull?'Rack':null])
  acts.set(lower,[panPull?'Close cookware drawer':'Pull out cookware drawer',()=>slideOut(true),null,()=>panPull?'Storage':null])
  acts.set(greyHinge,[greyAngle?'Close service door':'Open service door',()=>{
- if(!greyAngle&&!sitting&&walkCam.x>49&&walkCam.x<72&&walkCam.z>19)walkCam.z=19
  greyAngle=greyAngle?0:pi/2
  }])
  if(lidGoal&&tapHead.rotation.x===0)acts.set(tapHead,[openTap?'Close tap':'Open tap',()=>$('tapTour').click()])
@@ -3105,19 +3161,13 @@ function wireCover(){
  if(!chaseLid.visible) notice('Camper wiring to fuse bay · factory harness stays separate')
  dirty=true
 }
-function focusPart(key){
- const b=$('focusPart')
- b.hidden=!key
- if(!key)return
- b.textContent=key==='Power'?(sceneID===16?'Replace cover':'Power detail'):key==='6'?'Sit on bed':names2[key]+' →'
- b.onclick=()=>{if(key==='Power'&&sceneID===16){wireCover();focusPart(null)}else if(key==='Power')jump(16);else if(key==='6')jump(6);else study(key)}
-}
+function focusPart(){ $('focusPart').hidden=true }
 function tap3(e){
  const hit=pickTour(e)
  focusPart(null)
  if(!hit)return
  hit[1]();dirty=true;cv.title=''
- if(!inspect&&hit[3])focusPart(hit[3]())
+ 
 }
 let hoverFrame=0
 cv.addEventListener('pointermove',e=>{
@@ -3127,8 +3177,11 @@ cv.addEventListener('pointermove',e=>{
 cv.addEventListener('pointerleave',()=>{cancelAnimationFrame(hoverFrame);hoverFrame=0;clearAim()})
 let pointer=null,mag=1,inspect='',fingers=new Map(),pinch=0,dragged=false
 function zoomBy(scale){
- mag=clamp(mag*scale,.72,3.6)
- $('resetZoom').textContent=+mag.toFixed(1)+'×'
+ mag=clamp(mag*scale,.2,3.6)
+ if(Math.abs(mag-1)<1e-7)mag=1
+ $('minus').disabled=mag<=.2
+ $('plus').disabled=mag>=3.6
+ $('resetZoom').textContent=+mag.toFixed(2)+'×'
  fitCanvas()
 }
 const gap=()=>{const [a,b]=fingers.values();return Math.hypot(a.x-b.x,a.y-b.y)}
@@ -3136,22 +3189,36 @@ cv.addEventListener('pointerdown',e=>{
  e.stopImmediatePropagation();clearAim();hideHint();hidePanels();cv.focus();cv.setPointerCapture(e.pointerId)
  fingers.set(e.pointerId,e)
  if(fingers.size>1){pinch=gap();pointer=null;dragged=true;return}
- dragged=false;pointer=[e.clientX,e.clientY,walkCam.yaw,walkCam.pitch];plumb.start()
+ dragged=false;pointer={x:e.clientX,y:e.clientY,yaw:walkCam.yaw,pitch:walkCam.pitch,tap:e.button===0}
+ scrollAxis=null
+ travelYaw=null
+ if(inspect)plumb.start()
 },true)
+cv.oncontextmenu=e=>e.preventDefault()
 cv.addEventListener('pointermove',e=>{
  if(!fingers.has(e.pointerId))return
  fingers.set(e.pointerId,e)
- if(fingers.size>1){const d=gap();if(pinch>1)zoomBy(d/pinch);pinch=d;return}
+ if(fingers.size>1){const d=gap();if(pinch>1&&d>1)zoomBy(d/pinch);pinch=d;return}
  if(!pointer)return
- let [x,y,a,b]=pointer,dx=e.clientX-x,dy=e.clientY-y
- if(Math.hypot(dx,dy)>4)dragged=true
+ const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y
+ if(!dragged&&Math.hypot(dx,dy)<5)return
+ dragged=true
  if(inspect)plumb.orbit(dx,dy)
- else{if(liftOrigin)liftOrigin.free=true;walkCam.yaw=a-dx*.005/mag;walkCam.pitch=clamp(b+dy*.005/mag,-1.569,1.569)}
+ else{
+  const sensitivity=.005/Math.max(1,mag)
+  walkCam.yaw=pointer.yaw-dx*sensitivity
+  walkCam.pitch=clamp(pointer.pitch+dy*sensitivity,-1.569,1.569)
+ }
  dirty=true
 },true)
-cv.addEventListener('pointerup',e=>{e.stopImmediatePropagation();fingers.delete(e.pointerId);if(pointer&&!dragged&&!inspect)tap3(e);pointer=null},true)
-cv.onpointercancel=e=>{fingers.delete(e.pointerId);pointer=null}
-cv.ondblclick=e=>{if(inspect)plumb.center(e);else zoomBy(mag>1?1/mag:1.7)}
+cv.addEventListener('pointerup',e=>{
+ e.stopImmediatePropagation();fingers.delete(e.pointerId)
+ const tap=pointer&&pointer.tap&&!dragged&&!inspect
+ pointer=null;travelYaw=null
+ if(tap)tap3(e)
+},true)
+cv.onpointercancel=e=>{fingers.delete(e.pointerId);pointer=null;travelYaw=null}
+cv.ondblclick=e=>{if(inspect)plumb.center(e)}
 let wheelFraction=0,lastHeightScroll=-Infinity
 host.addEventListener('wheel',e=>{
  if(!e.shiftKey||inspect||e.ctrlKey||e.metaKey||e.target.closest('#drawer,#info'))return
@@ -3164,26 +3231,60 @@ host.addEventListener('wheel',e=>{
  slider.value=String(next);wheelFraction=next-Number(slider.value)
  slider.dispatchEvent(new Event('input'));hideHint();clearAim()
 },{capture:true,passive:false})
-cv.onwheel=e=>{e.preventDefault();zoomBy(Math.exp(-clamp(e.deltaY,-120,120)*.0025))}
+let scrollAxis=null,lastScroll=-Infinity
+cv.addEventListener('wheel',e=>{
+ e.preventDefault()
+ const unit=e.deltaMode===1?20:e.deltaMode===2?240:1
+ const dx=e.deltaX*unit,dy=e.deltaY*unit
+ if(inspect||e.ctrlKey||e.metaKey){
+  scrollAxis=null
+  zoomBy(Math.exp(-clamp(dy,-120,120)*(e.ctrlKey?.009:.0025)))
+  return
+ }
+ if(pointer||(!dx&&!dy))return
+ // Trackpad momentum can drift off-axis. Keep the first direction until a pause.
+ if(!scrollAxis||e.timeStamp-lastScroll>150||(dx===0&&scrollAxis==='x')||(dy===0&&scrollAxis==='y'))
+  scrollAxis=Math.abs(dx)>Math.abs(dy)?'x':'y'
+ lastScroll=e.timeStamp
+ const speed=.16/Math.sqrt(mag)
+ if(scrollAxis==='x')move3(0,dx*speed)
+ else move3(-dy*speed,0)
+},{passive:false})
 const pad=$('joystick')
-let padRect;function steer(e){let r=padRect,dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,scale=Math.max(31,Math.hypot(dx,dy));jX=dx/scale;jY=-dy/scale;$('nub').style.transform='translate('+jX*31+'px,'+(-jY*31)+'px)'}
-pad.onpointerdown=e=>{padRect=pad.getBoundingClientRect();pad.setPointerCapture(e.pointerId);steer(e)}
+let padRect,padAxis
+function steer(e){
+ const r=padRect,dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2
+ if(!padAxis&&Math.max(Math.abs(dx),Math.abs(dy))>5)padAxis=Math.abs(dx)>Math.abs(dy)?'x':'y'
+ jX=padAxis==='x'?clamp(dx/35,-1,1):0
+ jY=padAxis==='y'?clamp(-dy/35,-1,1):0
+ $('nub').style.transform='translate('+jX*29+'px,'+(-jY*29)+'px)'
+}
+pad.onpointerdown=e=>{padAxis=null;padRect=pad.getBoundingClientRect();pad.setPointerCapture(e.pointerId);steer(e)}
 pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId))steer(e)}
-pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=()=>{jX=jY=0;$('nub').style.transform='none'}
+pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=()=>{jX=jY=0;padAxis=null;$('nub').style.transform='none'}
 window.onkeydown=e=>{
  if(e.metaKey||e.ctrlKey||e.altKey||e.target===$('eye')&&e.code.startsWith('Arrow'))return;if(e.code==='Escape'){hidePanels();if(inspect)exitStudy()}if(inspect)return
  
  if(e.code==='KeyC'&&!e.repeat)$('duck').click()
- if(e.code==='KeyR')jump(0)
+ if(e.code==='KeyR')jump(22)
  if(/^(Key[WASD]|Arrow(Up|Down|Left|Right))$/.test(e.code)){e.preventDefault();keys.add(e.code)}}
-window.onkeyup=e=>keys.delete(e.code);window.onblur=()=>{keys.clear();pad.onpointerup();pointer=null}
+window.onkeyup=e=>keys.delete(e.code);window.onblur=()=>{keys.clear();pad.onpointerup();fingers.clear();pointer=null;travelYaw=null}
 let prev=0
 function frame(t){
  let dt=clamp((t-prev)/1000,0,.09);prev=t;animateFans(dt)
  let k=(a,b)=>+(keys.has('Key'+a)||keys.has('Arrow'+b))
- let f=k('W','Up')-k('S','Down')+jY,g=k('D','Right')-k('A','Left')+jX
- if(!inspect&&(f||g)){let p=28*dt/Math.max(1,Math.hypot(f,g));move3(f*p,g*p)}
+ let f=k('W','Up')-k('S','Down'),g=k('D','Right')-k('A','Left')
+ if(!pointer&&!inspect){
+  if(jX||jY)move3(jY*dt*48,jX*dt*48)
+  else if(f||g)move3(f*dt*40,g*dt*40)
+  else travelYaw=null
+ }
  function tick(o,v){if(o.rotation.x!==v){o.rotation.x+=clamp(v-o.rotation.x,-dt*2.85,dt*2.85);dirty=true}}
+ for(const cab of cabDoors){
+ const target=cab.open?-cab.dir*1.23:0
+ const a=cab.door.rotation
+ if(a.y!==target){a.y+=clamp(target-a.y,-dt*2.6,dt*2.6);dirty=true}
+ }
  if(rearGoal!==rearAmt||slideAmt!==slideGoal){
  rearAmt+=clamp(rearGoal-rearAmt,-dt*1.75,dt*1.75)
  slideAmt+=clamp(slideGoal-slideAmt,-dt*1.36,dt*1.36)
@@ -3202,7 +3303,7 @@ function frame(t){
  if(greyHinge.rotation.y!==greyAngle){greyHinge.rotation.y+=clamp(greyAngle-greyHinge.rotation.y,-3*dt,3*dt);dirty=true}
  if(lower.position.z!==panPull){lower.position.z+=clamp(panPull-lower.position.z,-36*dt,36*dt);dirty=true}
  if(!inspect&&plumb.animateBay(dt))dirty=true; if(dirty&&inspect){plumb.render();dirty=false}
- if(dirty){syncWater();let {x,y,z,yaw,pitch}=walkCam;y+=groundAt(x,z);cam.position.set(x,y,z);cam.lookAt(x+Math.cos(yaw)*Math.cos(pitch),y+Math.sin(pitch),z+Math.sin(yaw)*Math.cos(pitch));cam.updateMatrixWorld();sizePins();renderer.render(scene,cam);mapDraw();dirty=false}
+ if(dirty){syncWater();let {x,y,z,yaw,pitch}=walkCam;cam.position.set(x,y,z);cam.lookAt(x+Math.cos(yaw)*Math.cos(pitch),y+Math.sin(pitch),z+Math.sin(yaw)*Math.cos(pitch));cam.updateMatrixWorld();sizePins();renderer.render(scene,cam);mapDraw();dirty=false}
  requestAnimationFrame(frame)}
 const plumb=(()=>{const r=renderer,s=new T.Group(),c=new T.OrthographicCamera(-32,32,21,-21,.1,600)
 function g(p=s){let a=new T.Group;p.add(a);return a}
@@ -3648,7 +3749,7 @@ function syncWater(){
  plumb.sync()
 }
 world.add(flow);flow.position.set(63.725,25.5,53.9);flow.scale.y=1.43
-function hidePanels(){$('drawer').hidden=true;$('tourViews').setAttribute('aria-expanded','false')}
+function hidePanels(){clearAim()}
 function linkTo(id){if(location.protocol.startsWith('http'))history.replaceState(null,'','#'+id)}
 function exitStudy(){
  linkTo('walk-'+sceneID)
@@ -3675,24 +3776,17 @@ function study(n){
  let v=false; q.textContent='Lift deck';q.onclick=()=>{v=!v;plumb.explode(v);q.textContent=v?'Load dishes':'Lift deck';dirty=true}
  }else{q.textContent=names2[steps[n]]+' →';q.onclick=()=>study(steps[n])}
 }
-function addChoice(id,str,fn,k){
- let el=document.createElement('button');el.textContent=str;el.onclick=fn
- if(k!=null){el.onpointerenter=e=>{if(!inspect&&e.pointerType==='mouse')preview(e,'Move to '+str,k)};el.onpointerleave=clearAim}
- $(id).append(el)
-}
-for(let k of [0,3,2,6,18,9,20,21])addChoice('spots',scenes[k][0],()=>{jump(k);placeDoors()},k)
-$('tourViews').onclick=()=>{let open=$('drawer').hidden;hidePanels();hideHint();$('drawer').hidden=!open;$('tourViews').setAttribute('aria-expanded',open)}
 $('plus').onclick=()=>zoomBy(1.25);$('minus').onclick=()=>zoomBy(.8);$('resetZoom').onclick=()=>zoomBy(1/mag)
 $('back').onclick=exitStudy
 const initial=location.hash.slice(1)
-onresize=fitCanvas;prep();exitStudy();setBay(false);jump(0);setTimeout(hideHint,5000)
+onresize=fitCanvas;prep();exitStudy();setBay(false);jump(22);setTimeout(hideHint,5000)
 function goLink(id){
  // Preserve previously shared links to retired water layouts.
  if(['Original','Flat','Pillow','Slim','Section','Deck','OverArch','Spigot','BladderFlow','Basecamp'].includes(id))return jump(18)
  if(['Camping','Privacy'].includes(id))return study('Rinse')
  if(Object.prototype.hasOwnProperty.call(names2,id))study(id)
- else if(id==='walk-19'){jump(1);setHeight(150)}
- else if(/^walk-([0-9]|1[012468]|2[01])$/.test(id))jump(+id.slice(5))
+ else if(id==='walk-19'){jump(1);walkCam.yaw=Math.atan2(10,63);walkCam.pitch=-.88;setHeight(150)}
+ else if(/^walk-([0-9]|1[012468]|2[0-5])$/.test(id))jump(+id.slice(5))
 }
 goLink(initial);window.addEventListener('hashchange',()=>goLink(location.hash.slice(1)))
 frame(0)
